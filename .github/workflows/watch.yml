@@ -1,17 +1,14 @@
 name: 上架通知
 on:
-  schedule:
-    - cron: '*/10 * * * *'   # 每 10 分鐘（GitHub 尖峰時可能延遲）
+  # 暫停排程：丸久官網擋 GitHub 伺服器（HTTP 403），要追蹤可連線的店家時再打開
+  # schedule:
+  #   - cron: '*/10 * * * *'
   workflow_dispatch:
     inputs:
       test:
         description: '順便發一則測試通知'
         type: boolean
         default: false
-  push:
-    paths:
-      - 'watch/**'
-      - '.github/workflows/watch.yml'
 permissions:
   contents: write
 concurrency:
