@@ -47,6 +47,14 @@ function parseProduct(html) {
   return v;
 }
 
+// Shopify 商店（中村藤吉國際站、YUGEN）：商品網址加 .js 就是公開的商品資料
+async function shopify(url) {
+  const r = await fetch(url.replace(/\/$/, '').split('?')[0] + '.js', { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+  if (!r.ok) throw new Error('官網 HTTP ' + r.status);
+  const p = await r.json(), v = {};
+  for (const x of p.variants || []) v[x.title === 'Default Title' ? '一般' : x.title] = { in: !!x.available, price: x.price ? (x.price / 100).toLocaleString() : '' };
+  return { in: !!p.available, variants: v };
+}
 async function push(subs, V, payload) {
   webpush.setVapidDetails(V.subject, V.publicKey, V.privateKey);
   let n = 0;
@@ -60,11 +68,19 @@ async function round(first, req) {
   if (first && process.env.TEST_PUSH === '1') await push(subs, V.data, { title: '🍵 鈞鈞抹茶帳・測試通知', body: 'NAS 上的上架通知已經開始運作！', url: 'https://s900116-arch.github.io/matcha-book/', tag: 'test' });
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const items = {}; let list = null, listErr = '';
-  try { list = parseList(await page(LIST)); if (!Object.keys(list).length) throw new Error('看不懂列表頁（可能改版）'); }
-  catch (e) { listErr = e.message; log('列表頁讀取失敗', e.message); }
+  try { if (!watch.some(w => (w.kind || 'marukyu') === 'marukyu')) throw new Error('（不需要）'); list = parseList(await page(LIST)); if (!Object.keys(list).length) throw new Error('看不懂列表頁（可能改版）'); }
+  catch (e) { listErr = e.message; if (e.message !== '（不需要）') log('列表頁讀取失敗', e.message); }
   for (const w of watch) {
     if (w.until && today > w.until) { items[w.id] = { name: w.name, url: w.url, ended: true }; continue; }
     const prev = old[w.id] || {};
+    if (w.kind === 'shopify') {
+      try {
+        const r = await shopify(w.url), wasIn = !!prev.anyIn;
+        items[w.id] = { name: w.name, url: w.url, ok: true, anyIn: r.in, variants: r.variants, since: wasIn === r.in && prev.since ? prev.since : new Date().toISOString() };
+        if (r.in && !wasIn) { const sizes = Object.entries(r.variants).filter(([, x]) => x.in).map(([k, x]) => `${k} ${x.price}`).join('、') || '有貨'; await push(subs, V.data, { title: '🍵 上架了！' + w.name, body: `${sizes}，現在可以加入購物車，快去搶！`, url: w.url, tag: w.id }); }
+      } catch (e) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: e.message }; }
+      continue;
+    }
     if (!list) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: listErr }; continue; }
     const hit = list[w.url.replace(/\/$/, '')];
     if (!hit) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: '列表頁找不到這款' }; continue; }
