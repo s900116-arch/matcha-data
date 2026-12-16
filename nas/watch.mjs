@@ -22,7 +22,8 @@ const writeJson = (p, data, sha, msg) => gh(p, { method: 'PUT', body: JSON.strin
 
 // ── 丸久頁面解析 ──
 async function page(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en' } });
+  // 加時間參數、要求不要快取：避免拿到網站快取的舊頁面（舊頁面的庫存可能不準）
+  const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { headers: { 'User-Agent': UA, 'Accept-Language': 'en', 'Cache-Control': 'no-cache', Pragma: 'no-cache' } });
   if (!r.ok) throw new Error('官網 HTTP ' + r.status);
   return r.text();
 }
@@ -80,15 +81,18 @@ async function round(first, req) {
       } catch (e) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: e.message }; }
       continue;
     }
-    if (!list) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: listErr }; continue; }
-    const hit = list[w.url.replace(/\/$/, '')];
-    if (!hit) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: '列表頁找不到這款' }; continue; }
-    let variants = {};
-    if (hit.in) { try { variants = parseProduct(await page(w.url)); } catch (e) { variants = { '有貨': { in: true, price: '' } }; } }
-    else for (const k of Object.keys(prev.variants || {})) variants[k] = { ...prev.variants[k], in: false };
+    // 以商品頁為準（每個容量各自有貨／缺貨）；商品頁讀不到才用列表頁
+    const hit = list && list[w.url.replace(/\/$/, '')];
+    let variants = {}, anyIn = null;
+    try { variants = parseProduct(await page(w.url)); if (Object.keys(variants).length) anyIn = Object.values(variants).some(x => x.in); } catch (e) { log(w.name, '商品頁讀取失敗', e.message); }
+    if (anyIn === null) {
+      if (!hit) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: list ? '列表頁找不到這款' : listErr }; continue; }
+      anyIn = hit.in; variants = {};
+    } else if (hit && hit.in !== anyIn) log(`${w.name}：列表頁${hit.in ? '有貨' : '缺貨'}、商品頁${anyIn ? '有貨' : '缺貨'}（以商品頁為準）`);
+    await new Promise(r => setTimeout(r, 1500)); // 每頁間隔一下，不要連續狂抓
     const wasIn = !!prev.anyIn;
-    items[w.id] = { name: w.name, url: w.url, ok: true, anyIn: hit.in, variants, since: wasIn === hit.in && prev.since ? prev.since : new Date().toISOString() };
-    if (hit.in && !wasIn) {
+    items[w.id] = { name: w.name, url: w.url, ok: true, anyIn, variants, since: wasIn === anyIn && prev.since ? prev.since : new Date().toISOString() };
+    if (anyIn && !wasIn) {
       const sizes = Object.entries(variants).filter(([, x]) => x.in).map(([k, x]) => `${k} ${x.price}`).join('、') || '有貨';
       await push(subs, V.data, { title: '🍵 上架了！' + w.name, body: `${sizes}，現在可以加入購物車，快去搶！`, url: w.url, tag: w.id });
     }
