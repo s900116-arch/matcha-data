@@ -43,7 +43,10 @@ function parseProduct(html) {
     const size = ((c.match(/pa-size"><dt>Size<\/dt><dd>([^<]+)</) || [])[1] || '?').trim();
     const price = (c.match(/woocs_price_JPY[\s\S]*?<\/span>([\d,]+)<\/bdi>/) || [])[1] || '';
     const out = /out-of-stock/.test(c) || /single_add_to_cart_button[^>]*disabled/.test(c);
-    v[size] = { in: /single_add_to_cart_button/.test(c) && !out, price: price ? '¥' + price : '' };
+    const btn = /single_add_to_cart_button/.test(c);
+    // 沒登入時頁面只寫「You must register and login to shop」、沒有購買按鈕：這種看不出庫存，不算
+    if (!out && !btn) continue;
+    v[size] = { in: btn && !out, price: price ? '¥' + price : '' };
   }
   return v;
 }
