@@ -65,7 +65,6 @@ async function push(subs, V, payload) {
 async function round(first, req) {
   const [W, V, S, ST] = await Promise.all([readJson('watch/watch.json'), readJson('push/vapid.json'), readJson('push/subs.json'), readJson('watch/status.json')]);
   const watch = W.data || [], subs = S.data || [], old = (ST.data && ST.data.items) || {};
-  if (first && process.env.TEST_PUSH === '1') await push(subs, V.data, { title: '🍵 鈞鈞抹茶帳・測試通知', body: 'NAS 上的上架通知已經開始運作！', url: 'https://s900116-arch.github.io/matcha-book/', tag: 'test' });
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const items = {}; let list = null, listErr = '';
   try { if (!watch.some(w => (w.kind || 'marukyu') === 'marukyu')) throw new Error('（不需要）'); list = parseList(await page(LIST)); if (!Object.keys(list).length) throw new Error('看不懂列表頁（可能改版）'); }
@@ -94,9 +93,18 @@ async function round(first, req) {
       await push(subs, V.data, { title: '🍵 上架了！' + w.name, body: `${sizes}，現在可以加入購物車，快去搶！`, url: w.url, tag: w.id });
     }
   }
+  // 容器每次啟動推一則「重新啟動／已更新」通知，附上這輪檢查結果
+  const prevVer = ST.data && ST.data.ver, ver = mySha ? mySha.slice(0, 7) : '';
+  if (first) {
+    const updated = prevVer && ver && prevVer !== ver;
+    let what = '';
+    if (updated) { try { const r = await fetch(`https://api.github.com/repos/${REPO}/commits?path=nas/watch.mjs&per_page=1`, { headers: { Authorization: 'Bearer ' + TOKEN } }); const c = (await r.json())[0]; what = c.commit.message.split('\n')[0].replace(/^上架通知：/, ''); } catch {} }
+    const result = Object.values(items).map(x => `${x.name.replace(/（.*?）/g, '')}：${x.ended ? '結束' : x.ok ? (x.anyIn ? '有貨' : '缺貨') : '檢查失敗'}`).join('、') || '追蹤清單是空的';
+    await push(subs, V.data, { title: updated ? '🍵 NAS 已更新到新版' : '🍵 NAS 已重新啟動', body: (updated && what ? `新功能：${what}。` : '上架通知持續追蹤中。') + result, url: 'https://s900116-arch.github.io/matcha-book/', tag: 'nas-start' });
+  }
   const strip = o => JSON.stringify(o, (k, v) => (k === 'since' || k === 'checked' ? undefined : v));
-  if (req || strip(items) !== strip(old)) {
-    await writeJson('watch/status.json', { checked: new Date().toISOString(), by: 'nas', ...(req ? { reqAt: req } : {}), items }, ST.sha, req ? '上架通知：立即檢查（NAS）' : '上架通知：狀態更新（NAS）');
+  if (req || (first && ver !== prevVer) || strip(items) !== strip(old)) {
+    await writeJson('watch/status.json', { checked: new Date().toISOString(), by: 'nas', ver, ...(req ? { reqAt: req } : {}), items }, ST.sha, req ? '上架通知：立即檢查（NAS）' : '上架通知：狀態更新（NAS）');
     log(req ? '立即檢查完成，已存到 GitHub' : '狀態有變化，已存到 GitHub');
   }
   log('檢查完成', Object.values(items).map(x => `${x.name}：${x.ended ? '結束' : x.ok ? (x.anyIn ? '有貨' : '缺貨') : '失敗'}`).join('｜'));
