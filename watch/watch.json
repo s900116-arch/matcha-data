@@ -1,9 +1,39 @@
 [
-  {
-    "id": "seiya",
-    "name": "丸久 聖夜の白（聖誕限定）",
-    "kind": "marukyu",
-    "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
-    "until": "2026-12-25"
-  }
+ {
+  "id": "seiya",
+  "name": "丸久 聖夜の白（聖誕限定）",
+  "kind": "marukyu",
+  "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
+  "until": "2026-12-25"
+ },
+ {
+  "id": "yugen",
+  "name": "丸久 又玄",
+  "kind": "marukyu",
+  "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1"
+ },
+ {
+  "id": "wako",
+  "name": "丸久 和光",
+  "kind": "marukyu",
+  "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1"
+ },
+ {
+  "id": "aoarashi",
+  "name": "丸久 青嵐",
+  "kind": "marukyu",
+  "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1"
+ },
+ {
+  "id": "isuzu",
+  "name": "丸久 五十鈴",
+  "kind": "marukyu",
+  "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1"
+ },
+ {
+  "id": "tenju",
+  "name": "丸久 天授",
+  "kind": "marukyu",
+  "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1"
+ }
 ]
