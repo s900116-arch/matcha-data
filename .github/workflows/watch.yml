@@ -1,0 +1,46 @@
+name: 上架通知
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # 每 10 分鐘（GitHub 尖峰時可能延遲）
+  workflow_dispatch:
+    inputs:
+      test:
+        description: '順便發一則測試通知'
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'watch/**'
+      - '.github/workflows/watch.yml'
+permissions:
+  contents: write
+concurrency:
+  group: watch
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            watch
+            push
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-save --silent web-push@3
+      - name: 檢查庫存
+        env:
+          TEST_PUSH: ${{ (github.event_name == 'workflow_dispatch' && inputs.test) || contains(github.event.head_commit.message, '[test-push]') && '1' || '0' }}
+        run: node watch/check.mjs
+      - name: 狀態有變化才存檔
+        run: |
+          if [ -n "$(git status --porcelain watch/status.json)" ]; then
+            git config user.name "matcha-watch"
+            git config user.email "matcha-watch@users.noreply.github.com"
+            git add watch/status.json
+            git commit -m "上架通知：狀態更新"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 3; done
+          fi
