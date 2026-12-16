@@ -1,0 +1,22 @@
+# 鈞鈞抹茶帳・上架通知（QNAP Container Station 用）
+# 只要把下面 GH_TOKEN 換成你的 GitHub 權杖（就是網站「GitHub 雲端同步」用的那組），貼到 Container Station 建立應用程式即可。
+# 程式每次啟動都會從私人 repo 下載最新的 nas/watch.mjs。
+services:
+  matcha-watch:
+    image: node:20-alpine
+    container_name: matcha-watch
+    restart: unless-stopped
+    environment:
+      GH_TOKEN: "在這裡貼上 github_pat_ 開頭的權杖"
+      GH_REPO: "s900116-arch/matcha-data"
+      TEST_PUSH: "1"   # 啟動時先發一則測試通知；測試成功後可改成 "0"
+      TZ: "Asia/Taipei"
+    command:
+      - sh
+      - -c
+      - >-
+        mkdir -p /app && cd /app &&
+        npm i --silent --no-audit --no-fund web-push@3 &&
+        wget -q --header "Authorization: Bearer $$GH_TOKEN" --header "Accept: application/vnd.github.raw"
+        -O watch.mjs "https://api.github.com/repos/$$GH_REPO/contents/nas/watch.mjs" &&
+        node watch.mjs

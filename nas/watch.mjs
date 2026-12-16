@@ -1,0 +1,93 @@
+// 鈞鈞抹茶帳・上架通知（QNAP 版）
+// 在家裡的 NAS 上執行：定時讀一次丸久國際官網的「抹茶列表頁」，
+// 追蹤清單裡的茶從缺貨變有貨，就推播到手機。
+// 設定與狀態都放在私人 repo（matcha-data）：watch/watch.json、watch/status.json、push/*.json
+import webpush from 'web-push';
+
+const TOKEN = process.env.GH_TOKEN, REPO = process.env.GH_REPO || 's900116-arch/matcha-data';
+if (!TOKEN) { console.error('缺少 GH_TOKEN'); process.exit(1); }
+const LIST = 'https://www.marukyu-koyamaen.co.jp/english/shop/products/catalog/matcha';
+const UA = 'Mozilla/5.0 (compatible; matcha-book personal stock check; +https://s900116-arch.github.io/matcha-book/)';
+const log = (...a) => console.log(new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }), ...a);
+
+// ── GitHub（私人 repo）讀寫 ──
+async function gh(path, opt = {}) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { ...opt, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.headers || {}) } });
+  if (r.status === 404 && !opt.method) return null;
+  if (!r.ok) throw new Error('GitHub ' + r.status + ' ' + path);
+  return r.json();
+}
+const readJson = async p => { const d = await gh(p); return d ? { sha: d.sha, data: JSON.parse(Buffer.from(d.content, 'base64').toString('utf8')) } : { sha: null, data: null }; };
+const writeJson = (p, data, sha, msg) => gh(p, { method: 'PUT', body: JSON.stringify({ message: msg, content: Buffer.from(JSON.stringify(data, null, 1) + '\n').toString('base64'), ...(sha ? { sha } : {}) }) });
+
+// ── 丸久頁面解析 ──
+async function page(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en' } });
+  if (!r.ok) throw new Error('官網 HTTP ' + r.status);
+  return r.text();
+}
+// 列表頁：每個商品一個 <li class="product ... instock|outofstock">，用商品網址對應
+function parseList(html) {
+  const m = {};
+  for (const x of html.matchAll(/<li class="product ([^"]*)" id="item-\d+">\s*<a class="woocommerce-loop-product__link" href="([^"]+)" title="([^"]*)"/g)) {
+    m[x[2].replace(/\/$/, '')] = { in: /\binstock\b/.test(x[1]), title: x[3] };
+  }
+  return m;
+}
+// 商品頁：每個容量一列；缺貨會有 out-of-stock 與 disabled 按鈕
+function parseProduct(html) {
+  const v = {};
+  for (const r of html.split('product-form-row woocommerce-variation').slice(1)) {
+    const c = r.split('product-form-row')[0];
+    const size = ((c.match(/pa-size"><dt>Size<\/dt><dd>([^<]+)</) || [])[1] || '?').trim();
+    const price = (c.match(/woocs_price_JPY[\s\S]*?<\/span>([\d,]+)<\/bdi>/) || [])[1] || '';
+    const out = /out-of-stock/.test(c) || /single_add_to_cart_button[^>]*disabled/.test(c);
+    v[size] = { in: /single_add_to_cart_button/.test(c) && !out, price: price ? '¥' + price : '' };
+  }
+  return v;
+}
+
+async function push(subs, V, payload) {
+  webpush.setVapidDetails(V.subject, V.publicKey, V.privateKey);
+  let n = 0;
+  for (const s of subs) { try { await webpush.sendNotification(s, JSON.stringify(payload), { TTL: 3600, urgency: 'high' }); n++; } catch (e) { log('推播失敗', e.statusCode || e.message); } }
+  log(`推播 ${n}/${subs.length}：${payload.title}`);
+}
+
+async function round(first) {
+  const [W, V, S, ST] = await Promise.all([readJson('watch/watch.json'), readJson('push/vapid.json'), readJson('push/subs.json'), readJson('watch/status.json')]);
+  const watch = W.data || [], subs = S.data || [], old = (ST.data && ST.data.items) || {};
+  if (first && process.env.TEST_PUSH === '1') await push(subs, V.data, { title: '🍵 鈞鈞抹茶帳・測試通知', body: 'NAS 上的上架通知已經開始運作！', url: 'https://s900116-arch.github.io/matcha-book/', tag: 'test' });
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const items = {}; let list = null, listErr = '';
+  try { list = parseList(await page(LIST)); if (!Object.keys(list).length) throw new Error('看不懂列表頁（可能改版）'); }
+  catch (e) { listErr = e.message; log('列表頁讀取失敗', e.message); }
+  for (const w of watch) {
+    if (w.until && today > w.until) { items[w.id] = { name: w.name, url: w.url, ended: true }; continue; }
+    const prev = old[w.id] || {};
+    if (!list) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: listErr }; continue; }
+    const hit = list[w.url.replace(/\/$/, '')];
+    if (!hit) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: '列表頁找不到這款' }; continue; }
+    let variants = {};
+    if (hit.in) { try { variants = parseProduct(await page(w.url)); } catch (e) { variants = { '有貨': { in: true, price: '' } }; } }
+    else for (const k of Object.keys(prev.variants || {})) variants[k] = { ...prev.variants[k], in: false };
+    const wasIn = !!prev.anyIn;
+    items[w.id] = { name: w.name, url: w.url, ok: true, anyIn: hit.in, variants, since: wasIn === hit.in && prev.since ? prev.since : new Date().toISOString() };
+    if (hit.in && !wasIn) {
+      const sizes = Object.entries(variants).filter(([, x]) => x.in).map(([k, x]) => `${k} ${x.price}`).join('、') || '有貨';
+      await push(subs, V.data, { title: '🍵 上架了！' + w.name, body: `${sizes}，現在可以加入購物車，快去搶！`, url: w.url, tag: w.id });
+    }
+  }
+  const strip = o => JSON.stringify(o, (k, v) => (k === 'since' || k === 'checked' ? undefined : v));
+  if (strip(items) !== strip(old)) { await writeJson('watch/status.json', { checked: new Date().toISOString(), by: 'nas', items }, ST.sha, '上架通知：狀態更新（NAS）'); log('狀態有變化，已存到 GitHub'); }
+  log('檢查完成', Object.values(items).map(x => `${x.name}：${x.ended ? '結束' : x.ok ? (x.anyIn ? '有貨' : '缺貨') : '失敗'}`).join('｜'));
+}
+
+// 日本平日 9:00–18:00（官網常補貨的時段）每 5 分鐘，其他時間每 20 分鐘
+function nextMin() { const j = new Date(Date.now() + 9 * 3600e3); const d = j.getUTCDay(), h = j.getUTCHours(); return d >= 1 && d <= 5 && h >= 9 && h < 18 ? 5 : 20; }
+let first = true;
+for (;;) {
+  try { await round(first); } catch (e) { log('這輪失敗', e.message); }
+  first = false;
+  const m = nextMin(); await new Promise(r => setTimeout(r, m * 60e3));
+}
