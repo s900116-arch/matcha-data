@@ -54,7 +54,7 @@ async function push(subs, V, payload) {
   log(`推播 ${n}/${subs.length}：${payload.title}`);
 }
 
-async function round(first) {
+async function round(first, req) {
   const [W, V, S, ST] = await Promise.all([readJson('watch/watch.json'), readJson('push/vapid.json'), readJson('push/subs.json'), readJson('watch/status.json')]);
   const watch = W.data || [], subs = S.data || [], old = (ST.data && ST.data.items) || {};
   if (first && process.env.TEST_PUSH === '1') await push(subs, V.data, { title: '🍵 鈞鈞抹茶帳・測試通知', body: 'NAS 上的上架通知已經開始運作！', url: 'https://s900116-arch.github.io/matcha-book/', tag: 'test' });
@@ -79,15 +79,31 @@ async function round(first) {
     }
   }
   const strip = o => JSON.stringify(o, (k, v) => (k === 'since' || k === 'checked' ? undefined : v));
-  if (strip(items) !== strip(old)) { await writeJson('watch/status.json', { checked: new Date().toISOString(), by: 'nas', items }, ST.sha, '上架通知：狀態更新（NAS）'); log('狀態有變化，已存到 GitHub'); }
+  if (req || strip(items) !== strip(old)) {
+    await writeJson('watch/status.json', { checked: new Date().toISOString(), by: 'nas', ...(req ? { reqAt: req } : {}), items }, ST.sha, req ? '上架通知：立即檢查（NAS）' : '上架通知：狀態更新（NAS）');
+    log(req ? '立即檢查完成，已存到 GitHub' : '狀態有變化，已存到 GitHub');
+  }
   log('檢查完成', Object.values(items).map(x => `${x.name}：${x.ended ? '結束' : x.ok ? (x.anyIn ? '有貨' : '缺貨') : '失敗'}`).join('｜'));
 }
 
 // 日本平日 9:00–18:00（官網常補貨的時段）每 5 分鐘，其他時間每 20 分鐘
 function nextMin() { const j = new Date(Date.now() + 9 * 3600e3); const d = j.getUTCDay(), h = j.getUTCHours(); return d >= 1 && d <= 5 && h >= 9 && h < 18 ? 5 : 20; }
-let first = true;
+// App 按「立即檢查」會寫 watch/request.json；這裡每 30 秒看一次（只讀 GitHub，不會連丸久）
+const readReq = async () => { try { const r = await readJson('watch/request.json'); return r.data && r.data.at || null; } catch { return null; } };
+// 程式自動更新：nas/watch.mjs 有新版就結束，容器會自動重啟並下載新版
+let mySha = null;
+async function checkUpdate() { try { const d = await gh('nas/watch.mjs'); if (!d) return; if (mySha && d.sha !== mySha) { log('偵測到新版程式，重新啟動'); process.exit(0); } mySha = d.sha; } catch {} }
+let first = true, nextAt = 0, lastRound = 0, lastReq = await readReq(), tick = 0;
+await checkUpdate();
 for (;;) {
-  try { await round(first); } catch (e) { log('這輪失敗', e.message); }
-  first = false;
-  const m = nextMin(); await new Promise(r => setTimeout(r, m * 60e3));
+  const req = await readReq();
+  const asked = req && req !== lastReq;
+  if (asked || Date.now() >= nextAt) {
+    if (asked && Date.now() - lastRound < 60e3) await new Promise(r => setTimeout(r, 60e3 - (Date.now() - lastRound))); // 至少隔 1 分鐘，避免太頻繁
+    try { await round(first, asked ? req : null); } catch (e) { log('這輪失敗', e.message); }
+    if (asked) lastReq = req;
+    first = false; lastRound = Date.now(); nextAt = Date.now() + nextMin() * 60e3;
+  }
+  if (++tick % 120 === 0) await checkUpdate(); // 約每小時檢查一次新版
+  await new Promise(r => setTimeout(r, 30e3));
 }
