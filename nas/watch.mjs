@@ -84,17 +84,24 @@ async function round(first, req) {
       } catch (e) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: e.message }; }
       continue;
     }
-    // 以商品頁為準（每個容量各自有貨／缺貨）；商品頁讀不到才用列表頁
+    // 判斷順序：① WooCommerce 商店 API（即時庫存，不吃網頁快取）② 商品頁 ③ 列表頁
     const hit = list && list[w.url.replace(/\/$/, '')];
-    let variants = {}, anyIn = null;
-    try { variants = parseProduct(await page(w.url)); if (Object.keys(variants).length) anyIn = Object.values(variants).some(x => x.in); } catch (e) { log(w.name, '商品頁讀取失敗', e.message); }
+    let variants = {}, anyIn = null, src = '';
+    try {
+      const slug = w.url.replace(/\/$/, '').split('/').pop(), base = w.url.split('/products/')[0];
+      const r = await fetch(`${base}/wp-json/wc/store/v1/products?slug=${slug}&t=${Date.now()}`, { headers: { 'User-Agent': UA, Accept: 'application/json', 'Cache-Control': 'no-cache' } });
+      if (r.ok) { const j = await r.json(); const p = Array.isArray(j) ? j[0] : null; if (p && typeof p.is_in_stock === 'boolean') { anyIn = p.is_in_stock; src = 'api'; } }
+      else log(w.name, '商店 API', r.status);
+    } catch (e) { log(w.name, '商店 API 失敗', e.message); }
+    try { const v = parseProduct(await page(w.url)); if (Object.keys(v).length) { variants = v; if (anyIn === null) { anyIn = Object.values(v).some(x => x.in); src = 'page'; } } } catch (e) { log(w.name, '商品頁讀取失敗', e.message); }
     if (anyIn === null) {
       if (!hit) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: list ? '列表頁找不到這款' : listErr }; continue; }
-      anyIn = hit.in; variants = {};
-    } else if (hit && hit.in !== anyIn) log(`${w.name}：列表頁${hit.in ? '有貨' : '缺貨'}、商品頁${anyIn ? '有貨' : '缺貨'}（以商品頁為準）`);
+      anyIn = hit.in; src = 'list';
+    }
+    if (hit && hit.in !== anyIn) log(`${w.name}：列表頁${hit.in ? '有貨' : '缺貨'}、${src === 'api' ? '商店 API' : '商品頁'}${anyIn ? '有貨' : '缺貨'}（以後者為準）`);
     await new Promise(r => setTimeout(r, 1500)); // 每頁間隔一下，不要連續狂抓
     const wasIn = !!prev.anyIn;
-    items[w.id] = { name: w.name, url: w.url, ok: true, anyIn, variants, since: wasIn === anyIn && prev.since ? prev.since : new Date().toISOString() };
+    items[w.id] = { name: w.name, url: w.url, ok: true, anyIn, src, variants, since: wasIn === anyIn && prev.since ? prev.since : new Date().toISOString() };
     if (anyIn && !wasIn) {
       const sizes = Object.entries(variants).filter(([, x]) => x.in).map(([k, x]) => `${k} ${x.price}`).join('、') || '有貨';
       await push(subs, V.data, { title: '🍵 上架了！' + w.name, body: `${sizes}，現在可以加入購物車，快去搶！`, url: w.url, tag: w.id });
@@ -114,7 +121,7 @@ async function round(first, req) {
     await writeJson('watch/status.json', { checked: new Date().toISOString(), by: 'nas', ver, ...(req ? { reqAt: req } : {}), items }, ST.sha, req ? '上架通知：立即檢查（NAS）' : '上架通知：狀態更新（NAS）');
     log(req ? '立即檢查完成，已存到 GitHub' : '狀態有變化，已存到 GitHub');
   }
-  log('檢查完成', Object.values(items).map(x => `${x.name}：${x.ended ? '結束' : x.ok ? (x.anyIn ? '有貨' : '缺貨') : '失敗'}`).join('｜'));
+  log('檢查完成', Object.values(items).map(x => `${x.name}：${x.ended ? '結束' : x.ok ? (x.anyIn ? '有貨' : '缺貨') + (x.src ? `(${x.src})` : '') : '失敗'}`).join('｜'));
 }
 
 // 日本平日 9:00–18:00（官網常補貨的時段）每 5 分鐘，其他時間每 20 分鐘
