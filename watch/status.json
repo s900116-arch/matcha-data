@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-17T08:30:31.695Z",
+ "checked": "2026-12-17T08:56:39.360Z",
  "by": "nas",
- "ver": "055fdf0",
- "reqAt": "2026-12-17T08:29:34.939Z",
+ "ver": "de597a1",
  "items": {
   "seiya": {
    "name": "丸久 聖夜の白（聖誕限定）",
    "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
    "ok": true,
    "anyIn": false,
+   "src": "list",
    "variants": {},
    "since": "2026-12-16T17:04:51.180Z"
   },
@@ -17,6 +17,7 @@
    "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
    "ok": true,
    "anyIn": false,
+   "src": "list",
    "variants": {},
    "since": "2026-12-16T17:31:09.731Z"
   },
@@ -25,6 +26,7 @@
    "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
    "ok": true,
    "anyIn": false,
+   "src": "list",
    "variants": {},
    "since": "2026-12-16T17:31:09.731Z"
   },
@@ -33,6 +35,7 @@
    "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
    "ok": true,
    "anyIn": false,
+   "src": "list",
    "variants": {},
    "since": "2026-12-16T17:31:09.731Z"
   },
@@ -41,6 +44,7 @@
    "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
    "ok": true,
    "anyIn": false,
+   "src": "list",
    "variants": {},
    "since": "2026-12-16T17:31:09.731Z"
   },
@@ -49,6 +53,7 @@
    "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
    "ok": true,
    "anyIn": false,
+   "src": "list",
    "variants": {},
    "since": "2026-12-16T17:31:09.731Z"
   }
