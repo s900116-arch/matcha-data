@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19T03:18:07.578Z",
+ "checked": "2026-12-19T11:50:59.866Z",
  "by": "nas",
  "ver": "de597a1",
  "items": {
@@ -60,8 +60,19 @@
   "yugen-kit": {
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/zh-han/products/tea-tool-katakuchi-matcha-brewing-kit",
-   "ok": false,
-   "err": "官網 HTTP 429"
+   "ok": true,
+   "anyIn": false,
+   "variants": {
+    "白（白竹茶筅 & 白竹茶杓）": {
+     "in": false,
+     "price": "766"
+    },
+    "黑（黑竹茶筅 & 煤竹茶杓）": {
+     "in": false,
+     "price": "829"
+    }
+   },
+   "since": "2026-12-19T11:50:59.866Z"
   }
  }
 }
