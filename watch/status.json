@@ -1,7 +1,8 @@
 {
- "checked": "2026-12-21T14:52:05.646Z",
+ "checked": "2026-12-21T14:57:47.853Z",
  "by": "nas",
- "ver": "3424c03",
+ "ver": "3121e12",
+ "reqAt": "2026-12-21T14:56:45.188Z",
  "items": {
   "seiya": {
    "name": "丸久 聖夜の白（聖誕限定）",
@@ -60,7 +61,7 @@
   },
   "yugen-kit": {
    "name": "YUGEN 片口抹茶碗 抹茶套組",
-   "url": "https://www.yugen-kyoto.com/zh-han/products/tea-tool-katakuchi-matcha-brewing-kit",
+   "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
    "ok": false,
    "anyIn": false,
    "variants": {
