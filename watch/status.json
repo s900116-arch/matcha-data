@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21T15:11:33.202Z",
+ "checked": "2026-12-21T15:16:00.801Z",
  "by": "nas",
  "ver": "39e9ced",
  "items": {
@@ -76,6 +76,96 @@
    "since": "2026-12-19T11:50:59.866Z",
    "err": "官網 HTTP 429",
    "at": 1797865593933
+  },
+  "tokichi-all": {
+   "name": "中村藤吉 國際官網 全部抹茶",
+   "url": "https://global.tokichi.jp/collections/matcha",
+   "ok": true,
+   "at": 1797866159991,
+   "anyIn": true,
+   "variants": {
+    "Matcha Fuji-no-Shiro, 30g Can": {
+     "in": true,
+     "price": "NT$699"
+    },
+    "Matcha Starter,100g Bag 2-bag set": {
+     "in": true,
+     "price": "NT$3,476"
+    },
+    "Matcha Sho-no-Mukashi, 30g Can": {
+     "in": true,
+     "price": "NT$1,113"
+    },
+    "Matcha Seikan-no-Shiro, 30g Can": {
+     "in": true,
+     "price": "NT$952"
+    },
+    "Matcha Senun-no-Shiro, 30g Can": {
+     "in": true,
+     "price": "NT$952"
+    },
+    "Matcha Starter,100g Bag": {
+     "in": false,
+     "price": "NT$1,966"
+    },
+    "Matcha Standard,100g Bag": {
+     "in": false,
+     "price": "NT$3,886"
+    },
+    "Matcha Premium,100g Bag": {
+     "in": false,
+     "price": "NT$6,690"
+    },
+    "Matcha Premium Hatsu-Mukashi “No.2”, 20g Can": {
+     "in": false,
+     "price": "NT$12,671"
+    },
+    "Matcha Premium Hatsu-Mukashi “No.3”, 20g Can": {
+     "in": false,
+     "price": "NT$8,447"
+    },
+    "Matcha Ukishima-no-Shiro, 30g Can": {
+     "in": false,
+     "price": "NT$558"
+    },
+    "Matcha Hiroha-no-Shiro, 30g Can": {
+     "in": false,
+     "price": "NT$952"
+    },
+    "Matcha Uji-no-Mukashi, 30g Can": {
+     "in": false,
+     "price": "NT$2,737"
+    },
+    "Matcha Hatsu-no-Mukashi, 30g Can": {
+     "in": false,
+     "price": "NT$1,966"
+    },
+    "Matcha Jingai-no-Mukashi, 30g Can": {
+     "in": false,
+     "price": "NT$1,966"
+    },
+    "Matcha Seiko-no-Mukashi, 30g Can": {
+     "in": false,
+     "price": "NT$1,966"
+    },
+    "Matcha Asagiri-no-Mukashi, 30g Can": {
+     "in": false,
+     "price": "NT$1,966"
+    },
+    "Matcha Ato-Mukashi, 30g Can": {
+     "in": false,
+     "price": "NT$3,886"
+    },
+    "Matcha Hatsu-Mukashi, 30g Can": {
+     "in": false,
+     "price": "NT$4,928"
+    },
+    "Matcha Premium Hatsu-Mukashi “No.1”, 20g Can": {
+     "in": false,
+     "price": "NT$16,894"
+    }
+   },
+   "since": "2026-12-21T15:15:59.991Z"
   }
  }
 }
