@@ -1,6 +1,7 @@
-// 鈞鈞抹茶帳・上架通知（QNAP 版）
+// 鈞鈞抹茶帳・上架通知＋運送追蹤（QNAP 版）
 // 在家裡的 NAS 上執行：定時讀一次丸久國際官網的「抹茶列表頁」，
 // 追蹤清單裡的茶從缺貨變有貨，就推播到手機。
+// 另外每小時查一次茶櫃裡「運送中」包裹的物流（DHL 官方 API、日本郵局 EMS），有新進度就推播並寫到 track/status.json。
 // 設定與狀態都放在私人 repo（matcha-data）：watch/watch.json、watch/status.json、push/*.json
 import webpush from 'web-push';
 
@@ -124,6 +125,79 @@ async function round(first, req) {
   log('檢查完成', Object.values(items).map(x => `${x.name}：${x.ended ? '結束' : x.ok ? (x.anyIn ? '有貨' : '缺貨') + (x.src ? `(${x.src})` : '') : '失敗'}`).join('｜'));
 }
 
+
+// ── 運送追蹤 ──
+// 單號從 data.json 裡「運送中」品項的購買紀錄抓：DHL 10 碼、EMS 兩英文＋9 碼＋兩英文
+const DHL_KEY = process.env.DHL_API_KEY || '';
+const ent = t => t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
+function shipsFrom(items) {
+  const G = {};
+  for (const i of items || []) {
+    if (i.st !== 'ship') continue;
+    const b = i.buy || ''; let m, car = '', no = '';
+    if ((m = b.match(/DHL[^0-9]{0,20}(\d{10})/))) { car = 'DHL'; no = m[1]; }
+    else if ((m = b.match(/\b([A-Z]{2}\d{9}[A-Z]{2})\b/))) { car = 'EMS'; no = m[1]; }
+    if (!no) continue;
+    const k = car + ' ' + no; (G[k] = G[k] || { car, no, names: [] }).names.push(i.name);
+  }
+  return G;
+}
+// 日本郵局：把表格拆成一格一格的文字，日期開頭的那列就是一筆履歴（日期、狀態、詳細、取扱局、県名・国名）
+function parseJP(html) {
+  const rows = html.replace(/\r?\n/g, ' ').split(/<tr[\s>]/i).map(r => r.split(/<\/t[dh]>/i).map(c => ent(c.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()));
+  const ev = [];
+  for (const r of rows) {
+    const k = r.findIndex(c => /^\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}$/.test(c));
+    if (k < 0 || !r[k + 1]) continue;
+    const [t, s, d, office, pref] = r.slice(k, k + 5);
+    ev.push({ t: t.slice(5).replace('/', '-'), s: s + (d ? '（' + d + '）' : ''), loc: [office, pref].filter(Boolean).join('・') });
+  }
+  return ev;
+}
+async function trackEMS(no) {
+  const r = await fetch(`https://trackings.post.japanpost.jp/services/srv/search/direct?reqCodeNo1=${no}&locale=ja&t=${Date.now()}`, { headers: { 'User-Agent': UA, 'Accept-Language': 'ja' } });
+  if (!r.ok) throw new Error('日本郵局 HTTP ' + r.status);
+  const html = await r.text(), events = parseJP(html);
+  if (!events.length) throw new Error(html.includes(no.slice(2, 11)) ? '看不懂日本郵局的頁面（可能改版）' : '日本郵局查無資料');
+  const last = events[events.length - 1];
+  return { events, status: last.s, delivered: /配達完了|お届け済み|交付済/.test(last.s), src: '日本郵局' };
+}
+async function trackDHL(no) {
+  if (!DHL_KEY) throw new Error('還沒設定 DHL_API_KEY');
+  const r = await fetch(`https://api-eu.dhl.com/track/shipments?trackingNumber=${no}&service=express&language=zh`, { headers: { 'DHL-API-Key': DHL_KEY, Accept: 'application/json' } });
+  if (r.status === 401 || r.status === 403) throw new Error('DHL 金鑰無效（' + r.status + '）');
+  if (r.status === 429) throw new Error('DHL 今日查詢次數已滿');
+  if (!r.ok) throw new Error('DHL API HTTP ' + r.status);
+  const sh = ((await r.json()).shipments || [])[0];
+  if (!sh) throw new Error('DHL 查無資料');
+  const events = (sh.events || []).map(e => ({ t: String(e.timestamp || '').slice(5, 16).replace('T', ' '), s: e.description || e.status || '', loc: (e.location && e.location.address && e.location.address.addressLocality) || '' })).reverse();
+  const st = sh.status || {};
+  return { events, status: st.description || st.status || '', delivered: st.statusCode === 'delivered', eta: sh.estimatedTimeOfDelivery || '', src: 'DHL API' };
+}
+let trackAt = 0;
+async function trackRound() {
+  const [D, T, V, S] = await Promise.all([readJson('data.json'), readJson('track/status.json'), readJson('push/vapid.json'), readJson('push/subs.json')]);
+  const G = shipsFrom(D.data && D.data.items), old = (T.data && T.data.ships) || {}, ships = {};
+  for (const [k, g] of Object.entries(G)) {
+    const prev = old[k];
+    try {
+      const r = g.car === 'DHL' ? await trackDHL(g.no) : await trackEMS(g.no);
+      ships[k] = { ...g, ok: true, ...r };
+      const n0 = prev && prev.events ? prev.events.length : 0;
+      if (prev && r.events.length > n0) {
+        const e = r.events[r.events.length - 1];
+        await push(S.data || [], V.data, { title: (r.delivered ? '📦 已送達！' : '📦 運送更新：') + g.names.join('、'), body: `${e.t} ${e.s}${e.loc ? '（' + e.loc + '）' : ''}`, url: 'https://s900116-arch.github.io/matcha-book/#ship', tag: 'track-' + g.no });
+      }
+    } catch (e) { ships[k] = { ...(prev || {}), ...g, ok: false, err: e.message }; log('運送追蹤', k, e.message); }
+    await new Promise(r => setTimeout(r, 1500));
+  }
+  const strip = o => JSON.stringify(o);
+  if (strip(ships) !== strip(old)) {
+    await writeJson('track/status.json', { checked: new Date().toISOString(), by: 'nas', ships }, T.sha, '運送追蹤：狀態更新（NAS）');
+    log('運送追蹤有變化，已存到 GitHub');
+  }
+  log('運送追蹤完成', Object.entries(ships).map(([k, x]) => `${k}：${x.ok ? (x.status || '—') : '失敗 ' + x.err}`).join('｜') || '沒有運送中的包裹');
+}
 // 日本平日 9:00–18:00（官網常補貨的時段）每 5 分鐘，其他時間每 20 分鐘
 function nextMin() { const j = new Date(Date.now() + 9 * 3600e3); const d = j.getUTCDay(), h = j.getUTCHours(); return d >= 1 && d <= 5 && h >= 9 && h < 18 ? 5 : 20; }
 // App 按「立即檢查」會寫 watch/request.json；這裡每 30 秒看一次（只讀 GitHub，不會連丸久）
@@ -142,6 +216,7 @@ for (;;) {
     if (asked) lastReq = req;
     first = false; lastRound = Date.now(); nextAt = Date.now() + nextMin() * 60e3;
   }
+  if (Date.now() - trackAt >= 60 * 60e3) { trackAt = Date.now(); try { await trackRound(); } catch (e) { log('運送追蹤失敗', e.message); } } // 每小時查一次物流
   if (++tick % 120 === 0) await checkUpdate(); // 約每小時檢查一次新版
   await new Promise(r => setTimeout(r, 30e3));
 }
