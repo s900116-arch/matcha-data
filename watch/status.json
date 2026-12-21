@@ -1,64 +1,8 @@
 {
- "checked": "2026-12-21T15:27:14.047Z",
+ "checked": "2026-12-21T15:45:34.255Z",
  "by": "nas",
- "ver": "d44922a",
- "reqAt": "2026-12-21T15:25:12.158Z",
+ "ver": "d3e13a1",
  "items": {
-  "seiya": {
-   "name": "丸久 聖夜の白（聖誕限定）",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1d48020c1",
-   "ok": false,
-   "anyIn": false,
-   "src": "list",
-   "variants": {},
-   "since": "2026-12-16T17:04:51.180Z",
-   "err": "列表頁找不到這款"
-  },
-  "yugen": {
-   "name": "丸久 又玄",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1171020c1",
-   "ok": true,
-   "anyIn": false,
-   "src": "list",
-   "variants": {},
-   "since": "2026-12-16T17:31:09.731Z"
-  },
-  "wako": {
-   "name": "丸久 和光",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
-   "ok": true,
-   "anyIn": false,
-   "src": "list",
-   "variants": {},
-   "since": "2026-12-16T17:31:09.731Z"
-  },
-  "aoarashi": {
-   "name": "丸久 青嵐",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/11a1040c1",
-   "ok": true,
-   "anyIn": false,
-   "src": "list",
-   "variants": {},
-   "since": "2026-12-16T17:31:09.731Z"
-  },
-  "isuzu": {
-   "name": "丸久 五十鈴",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1191040c1",
-   "ok": true,
-   "anyIn": false,
-   "src": "list",
-   "variants": {},
-   "since": "2026-12-16T17:31:09.731Z"
-  },
-  "tenju": {
-   "name": "丸久 天授",
-   "url": "https://www.marukyu-koyamaen.co.jp/english/shop/products/1111020c1",
-   "ok": true,
-   "anyIn": false,
-   "src": "list",
-   "variants": {},
-   "since": "2026-12-16T17:31:09.731Z"
-  },
   "yugen-kit": {
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
@@ -167,6 +111,80 @@
     }
    },
    "since": "2026-12-21T15:23:28.074Z"
+  },
+  "ippodo-all": {
+   "name": "一保堂 海外官網 全部抹茶",
+   "url": "https://global.ippodo-tea.co.jp/collections/matcha",
+   "ok": true,
+   "at": 1797867933243,
+   "anyIn": true,
+   "variants": {
+    "Matsu-no-kotobuki Special New Year's Matcha 20g Box": {
+     "in": true,
+     "price": "¥4,000"
+    },
+    "Shokei Special New Year's Matcha  20g Box": {
+     "in": true,
+     "price": "¥2,500"
+    },
+    "Kanza 20g Box": {
+     "in": true,
+     "price": "¥15,000"
+    },
+    "Kuon 20g Box": {
+     "in": true,
+     "price": "¥9,000"
+    },
+    "Ummon-no-mukashi 20g Box": {
+     "in": true,
+     "price": "¥5,000"
+    },
+    "Shoin-no-mukashi 20g Box": {
+     "in": true,
+     "price": "¥4,000"
+    },
+    "Sayaka-no-mukashi 20g Box": {
+     "in": true,
+     "price": "¥2,800"
+    },
+    "Kan-no-shiro 20g Box": {
+     "in": true,
+     "price": "¥2,000"
+    },
+    "Ikuyo-no-mukashi 20g Box": {
+     "in": true,
+     "price": "¥1,400"
+    },
+    "Wakaki-shiro 20g Box": {
+     "in": true,
+     "price": "¥1,000"
+    },
+    "Hatsu-mukashi 20g Box": {
+     "in": true,
+     "price": "¥800"
+    },
+    "Matcha To-Go Packets (2g x 10 packets)": {
+     "in": true,
+     "price": "¥1,800"
+    },
+    "Organic Matcha 20g Box": {
+     "in": true,
+     "price": "¥1,800"
+    },
+    "Uji-Shimizu 400g Bag": {
+     "in": true,
+     "price": "¥1,200"
+    },
+    "Ikuyo-no-mukashi 100g Bag": {
+     "in": true,
+     "price": "¥7,000"
+    },
+    "Sayaka-no-mukashi 100g Bag": {
+     "in": true,
+     "price": "¥14,000"
+    }
+   },
+   "since": "2026-12-21T15:45:33.243Z"
   }
  }
 }
