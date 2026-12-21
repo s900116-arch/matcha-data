@@ -78,11 +78,13 @@ async function round(first, req) {
     if (w.until && today > w.until) { items[w.id] = { name: w.name, url: w.url, ended: true }; continue; }
     const prev = old[w.id] || {};
     if (w.kind === 'shopify') {
+      // Shopify 商店查太頻繁會回 HTTP 429：每家至少隔 60 分鐘才查一次，中間沿用上次結果
+      if (prev.at && Date.now() - prev.at < 60 * 60e3) { items[w.id] = { ...prev, name: w.name, url: w.url }; continue; }
       try {
         const r = await shopify(w.url), wasIn = !!prev.anyIn;
-        items[w.id] = { name: w.name, url: w.url, ok: true, anyIn: r.in, variants: r.variants, since: wasIn === r.in && prev.since ? prev.since : new Date().toISOString() };
+        items[w.id] = { name: w.name, url: w.url, ok: true, at: Date.now(), anyIn: r.in, variants: r.variants, since: wasIn === r.in && prev.since ? prev.since : new Date().toISOString() };
         if (r.in && !wasIn) { const sizes = Object.entries(r.variants).filter(([, x]) => x.in).map(([k, x]) => `${k} ${x.price}`).join('、') || '有貨'; await push(subs, V.data, { title: '🍵 上架了！' + w.name, body: `${sizes}，現在可以加入購物車，快去搶！`, url: w.url, tag: w.id }); }
-      } catch (e) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, err: e.message }; }
+      } catch (e) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, at: Date.now(), err: e.message }; }
       continue;
     }
     // 判斷順序：① WooCommerce 商店 API（即時庫存，不吃網頁快取）② 商品頁 ③ 列表頁
@@ -117,7 +119,7 @@ async function round(first, req) {
     const result = Object.values(items).map(x => `${x.name.replace(/（.*?）/g, '')}：${x.ended ? '結束' : x.ok ? (x.anyIn ? '有貨' : '缺貨') : '檢查失敗'}`).join('、') || '追蹤清單是空的';
     await push(subs, V.data, { title: updated ? '🍵 NAS 已更新到新版' : '🍵 NAS 已重新啟動', body: (updated && what ? `新功能：${what}。` : '上架通知持續追蹤中。') + result, url: 'https://s900116-arch.github.io/matcha-book/', tag: 'nas-start' });
   }
-  const strip = o => JSON.stringify(o, (k, v) => (k === 'since' || k === 'checked' ? undefined : v));
+  const strip = o => JSON.stringify(o, (k, v) => (k === 'since' || k === 'checked' || k === 'at' ? undefined : v));
   if (req || (first && ver !== prevVer) || strip(items) !== strip(old)) {
     await writeJson('watch/status.json', { checked: new Date().toISOString(), by: 'nas', ver, ...(req ? { reqAt: req } : {}), items }, ST.sha, req ? '上架通知：立即檢查（NAS）' : '上架通知：狀態更新（NAS）');
     log(req ? '立即檢查完成，已存到 GitHub' : '狀態有變化，已存到 GitHub');
