@@ -243,6 +243,7 @@ async function track711(no) {
     if (!seen.has(t + s2)) { seen.add(t + s2); events.push({ t, s: s2, loc: '' }); }
   });
   const eta = (txt.match(/預計貨到門市日\s*(\d{4}-\d{2}-\d{2})/) || [])[1] || '', due = (txt.match(/取貨截止日\s*(\d{4}-\d{2}-\d{2})/) || [])[1] || '';
+  if (!events.length && /不允許查詢/.test(txt)) throw new Error('7-11 頁面顯示「不允許查詢」');
   if (!events.length) throw new Error(txt.includes(no) ? '看不懂 7-11 的頁面（可能改版）' : '7-11 查無資料');
   events.sort((a, b) => a.t.localeCompare(b.t));
   const last = events[events.length - 1];
