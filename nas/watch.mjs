@@ -77,6 +77,23 @@ async function round(first, req) {
   for (const w of watch) {
     if (w.until && today > w.until) { items[w.id] = { name: w.name, url: w.url, ended: true }; continue; }
     const prev = old[w.id] || {};
+    // Shopify 整個分類（例如中村藤吉國際站的全部抹茶）：讀 /products.json，每款一列；任何一款從缺貨變有貨就推播
+    if (w.kind === 'shopify-collection') {
+      if (prev.at && Date.now() - prev.at < 60 * 60e3) { items[w.id] = { ...prev, name: w.name, url: w.url }; continue; }
+      try {
+        const base = w.url.replace(/\/$/, '').split('?')[0];
+        const r = await fetch(base + '/products.json?limit=250', { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+        if (!r.ok) throw new Error('官網 HTTP ' + r.status);
+        const ps = (await r.json()).products || [], v = {};
+        for (const p of ps) { const vs = p.variants || []; const inS = vs.some(x => x.available); const pr = vs[0] && vs[0].price ? '¥' + Number(vs[0].price).toLocaleString() : ''; v[p.title] = { in: inS, price: pr }; }
+        if (!Object.keys(v).length) throw new Error('分類裡沒有商品（可能改版）');
+        const was = (prev.variants) || {}, newly = Object.entries(v).filter(([k, x]) => x.in && was[k] && !was[k].in).map(([k]) => k);
+        const anyIn = Object.values(v).some(x => x.in);
+        items[w.id] = { name: w.name, url: w.url, ok: true, at: Date.now(), anyIn, variants: v, since: prev.since || new Date().toISOString() };
+        if (newly.length) await push(subs, V.data, { title: '🍵 補貨了！' + w.name, body: newly.join('、') + ' 現在有貨，快去看！', url: w.url, tag: w.id });
+      } catch (e) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, at: Date.now(), err: e.message }; }
+      continue;
+    }
     if (w.kind === 'shopify') {
       // Shopify 商店查太頻繁會回 HTTP 429：每家至少隔 60 分鐘才查一次，中間沿用上次結果
       if (prev.at && Date.now() - prev.at < 60 * 60e3) { items[w.id] = { ...prev, name: w.name, url: w.url }; continue; }
