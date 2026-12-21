@@ -34,5 +34,13 @@
   "kind": "inertia-list",
   "url": "https://www.hoshitea.com/shop/item?category_id=40025",
   "hide": true
+ },
+ {
+  "id": "yugen-matcha",
+  "name": "YUGEN 抹茶 #0–#3",
+  "kind": "shopify-collection",
+  "url": "https://www.yugen-kyoto.com/collections/matcha",
+  "cur": "¥",
+  "hide": true
  }
 ]
