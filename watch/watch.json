@@ -9,6 +9,7 @@
   "id": "tokichi-all",
   "name": "中村藤吉 國際官網 全部抹茶",
   "kind": "shopify-collection",
-  "url": "https://global.tokichi.jp/collections/matcha"
+  "url": "https://global.tokichi.jp/collections/matcha",
+  "hide": true
  }
 ]
