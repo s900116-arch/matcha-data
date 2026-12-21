@@ -168,15 +168,20 @@ async function track711(no) {
   const r = await fetch(`https://eservice.7-11.com.tw/E-Tracking/search.aspx?CRM_PaymentNo=${no}&FLAG=40&FROM=C2CPlatform`, { headers: { 'User-Agent': UA, 'Accept-Language': 'zh-TW' } });
   if (!r.ok) throw new Error('7-11 HTTP ' + r.status);
   const txt = ent((await r.text()).replace(/<(br|\/p|\/li|\/tr|\/div|\/td|\/span)[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ')).replace(/[ \t]+/g, ' ');
-  const events = [], seen = new Set();
-  for (const m of txt.matchAll(/(\d{4}\/\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2})(?::\d{2})?\s*\n?\s*([^\n]{2,80})/g)) {
-    const t = m[1].replace(/\s+/, ' ').slice(5).replace('/', '-'), s2 = m[2].trim();
-    if (!s2 || /^\d{4}\//.test(s2) || seen.has(t + s2)) continue; seen.add(t + s2); events.push({ t, s: s2, loc: '' });
-  }
+  // 頁面格式：狀態文字在上一行、時間在下一行（2026/12/21 17:22）；也容許同一行「時間 狀態」
+  const lines = txt.split('\n').map(x => x.replace(/^[\s*•·]+/, '').trim()).filter(Boolean), events = [], seen = new Set();
+  const D = /^(\d{4}\/\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})(?::\d{2})?\s*(.*)$/;
+  lines.forEach((l, k) => {
+    const m = l.match(D); if (!m) return;
+    const s2 = (m[3] || lines[k - 1] || '').trim(); if (!s2 || D.test(s2)) return;
+    const t = m[1].slice(5).replace('/', '-') + ' ' + m[2];
+    if (!seen.has(t + s2)) { seen.add(t + s2); events.push({ t, s: s2, loc: '' }); }
+  });
+  const eta = (txt.match(/預計貨到門市日\s*(\d{4}-\d{2}-\d{2})/) || [])[1] || '', due = (txt.match(/取貨截止日\s*(\d{4}-\d{2}-\d{2})/) || [])[1] || '';
   if (!events.length) throw new Error(txt.includes(no) ? '看不懂 7-11 的頁面（可能改版）' : '7-11 查無資料');
   events.sort((a, b) => a.t.localeCompare(b.t));
   const last = events[events.length - 1];
-  return { events, status: last.s, delivered: /已取件|取貨完成|取件完成|已完成取貨/.test(last.s), src: '7-11 交貨便' };
+  return { events, status: last.s, delivered: /已取件|取貨完成|取件完成|已完成取貨/.test(last.s), eta: eta ? '預計 ' + eta.slice(5) + ' 到店' + (due ? '・取貨截止 ' + due.slice(5) : '') : '', src: '7-11 交貨便' };
 }
 async function trackDHL(no) {
   if (!DHL_KEY) throw new Error('還沒設定 DHL_API_KEY');
