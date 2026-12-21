@@ -27,5 +27,12 @@
   "kind": "shopserve-list",
   "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
   "hide": true
+ },
+ {
+  "id": "hoshino-all",
+  "name": "星野製茶園 抹茶",
+  "kind": "inertia-list",
+  "url": "https://www.hoshitea.com/shop/item?category_id=40025",
+  "hide": true
  }
 ]

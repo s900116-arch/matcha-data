@@ -97,6 +97,27 @@ async function round(first, req) {
       } catch (e) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, at: Date.now(), err: e.message }; }
       continue;
     }
+    // Laravel/Inertia 商品列表頁（星野製茶園）：<div id="app" data-page="…JSON…">，每款看 product_classes 的 stock
+    if (w.kind === 'inertia-list') {
+      if (prev.at && Date.now() - prev.at < 60 * 60e3) { items[w.id] = { ...prev, name: w.name, url: w.url }; continue; }
+      try {
+        const r = await fetch(w.url + (w.url.includes('?') ? '&' : '?') + 't=' + Date.now(), { headers: { 'User-Agent': UA, 'Accept-Language': 'ja' } });
+        if (!r.ok) throw new Error('官網 HTTP ' + r.status);
+        const html = await r.text(), m = html.match(/data-page="([^"]*)"/);
+        if (!m) throw new Error('看不懂列表頁（可能改版）');
+        const dp = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
+        const v = {};
+        for (const p of (dp.props && dp.props.products) || []) {
+          const cs = p.product_classes || [], name = String(p.name || '').replace(/【SOLD OUT】/gi, '').replace(/\s+/g, ' ').trim();
+          v[name] = { in: cs.some(c => Number(c.stock) > 0 || Number(c.stock_unlimited) === 1), price: p.price ? '¥' + String(p.price).replace(/円/, '') : '' };
+        }
+        if (!Object.keys(v).length) throw new Error('列表裡沒有商品（可能改版）');
+        const was = prev.variants || {}, newly = Object.entries(v).filter(([k, x]) => x.in && was[k] && !was[k].in).map(([k]) => k);
+        items[w.id] = { name: w.name, url: w.url, ok: true, at: Date.now(), anyIn: Object.values(v).some(x => x.in), variants: v, since: prev.since || new Date().toISOString() };
+        if (newly.length) await push(subs, V.data, { title: '🍵 補貨了！' + w.name, body: newly.join('、') + ' 現在有貨，快去看！', url: w.url, tag: w.id });
+      } catch (e) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, at: Date.now(), err: e.message }; }
+      continue;
+    }
     // Shopify 整個分類（例如中村藤吉國際站的全部抹茶）：讀 /products.json，每款一列；任何一款從缺貨變有貨就推播
     if (w.kind === 'shopify-collection') {
       if (prev.at && Date.now() - prev.at < 60 * 60e3) { items[w.id] = { ...prev, name: w.name, url: w.url }; continue; }
