@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21T15:45:34.255Z",
+ "checked": "2026-12-21T16:05:59.532Z",
  "by": "nas",
  "ver": "d3e13a1",
  "items": {
@@ -185,6 +185,18 @@
     }
    },
    "since": "2026-12-21T15:45:33.243Z"
+  },
+  "igeta-all": {
+   "name": "お茶の井ヶ田 玉露・抹茶",
+   "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
+   "ok": false,
+   "err": "（不需要）"
+  },
+  "hoshino-all": {
+   "name": "星野製茶園 抹茶",
+   "url": "https://www.hoshitea.com/shop/item?category_id=40025",
+   "ok": false,
+   "err": "（不需要）"
   }
  }
 }
