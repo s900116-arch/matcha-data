@@ -3,7 +3,8 @@
   "id": "yugen-kit",
   "name": "YUGEN 片口抹茶碗 抹茶套組",
   "kind": "shopify",
-  "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit"
+  "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
+  "hide": true
  },
  {
   "id": "tokichi-all",
