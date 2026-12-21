@@ -126,13 +126,28 @@
      "t": "12-21 18:28",
      "s": "海關已放行此貨件",
      "loc": "TAIPEI - TAIWAN"
+    },
+    {
+     "t": "12-22 06:03",
+     "s": "貨件完成清關手續並從海關放行",
+     "loc": "TAIPEI - TAIWAN"
+    },
+    {
+     "t": "12-22 07:29",
+     "s": "已在轉運中心或服務中心完成裝載",
+     "loc": "TAIPEI - TAIWAN"
+    },
+    {
+     "t": "12-22 07:29",
+     "s": "貨件已離開DHL設施",
+     "loc": "TAIPEI - TAIWAN"
     }
    ],
-   "status": "海關已放行此貨件",
+   "status": "貨件已離開DHL設施",
    "delivered": false,
    "eta": "",
    "src": "MyDHL（Claude 用瀏覽器讀取）",
-   "readAt": "2026-12-21T14:26:22.521601Z"
+   "readAt": "2026-12-21T23:46:59.331992Z"
   },
   "EMS EN560373184JP": {
    "car": "EMS",
