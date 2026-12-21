@@ -201,6 +201,8 @@ async function trackRound() {
   const G = shipsFrom(D.data && D.data.items), old = (T.data && T.data.ships) || {}, ships = {};
   for (const [k, g] of Object.entries(G)) {
     const prev = old[k];
+    // 沒有 DHL 金鑰時不查 DHL：保留 Claude 用瀏覽器讀 MyDHL 寫進來的紀錄，不要蓋成錯誤
+    if (g.car === 'DHL' && !DHL_KEY) { if (prev) ships[k] = { ...prev, names: g.names }; continue; }
     try {
       const r = g.car === 'DHL' ? await trackDHL(g.no) : g.car === '7-11' ? await track711(g.no) : await trackEMS(g.no);
       ships[k] = { ...g, ok: true, ...r };
