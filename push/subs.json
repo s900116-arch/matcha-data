@@ -1,14 +1,5 @@
 [
  {
-  "endpoint": "https://fcm.googleapis.com/fcm/send/dBWbT6LRn58:APA91bGPIIjbNmjBFxbCDMGQxpAUSezFedAHjKUjT5MgImxcGMlH0VBuX6mHSo8RUTJKZtI4ePD2fKm7N_uJJ5DlRNGjwE7k-FzKhgDcPcMH9zKCUHjbThjgxery5iLpVHX85qId2DK7",
-  "keys": {
-   "p256dh": "BOVOqNmBaFZ61tv0OQXqNLryIQmchlEFNa9hsPdpBEOq-ZsR6p2Wd-4_yCAkDOgiFDqvd2d5Oa_uq3Uxppu3Mn0",
-   "auth": "4xyXphRifGU2dbHku70ynw"
-  },
-  "device": "Win32 網頁",
-  "at": "2026-12-16T16:49:11.761Z"
- },
- {
   "endpoint": "https://web.push.apple.com/QLPT1pY59W4MFCKJ6vjrMG_4mS48vV9SVkzhFDGzHFx-_MAXTP4UXloRiWZeUTCWBps8WxoHCEb1GnY3M3grjj3pooLYTRnUOIPCH5jr-WjgpEfCRBLt4WsbOpFRTtrUIF2mWe3gpxG9SkhtpILpsOOg6ufO6wrnu4rw6nffV_0",
   "keys": {
    "p256dh": "BKobE5YbUZQigEvx_J6NAqWXE2kmO5NHaCQBrsYfpa1wt8SPT9gjHfU1lp5anvIJjyf9HFaDSO-bm_Hihpo9Hks",
@@ -16,5 +7,14 @@
   },
   "device": "iPhone App",
   "at": "2026-12-18T15:19:30.017Z"
+ },
+ {
+  "endpoint": "https://fcm.googleapis.com/fcm/send/dBWbT6LRn58:APA91bGPIIjbNmjBFxbCDMGQxpAUSezFedAHjKUjT5MgImxcGMlH0VBuX6mHSo8RUTJKZtI4ePD2fKm7N_uJJ5DlRNGjwE7k-FzKhgDcPcMH9zKCUHjbThjgxery5iLpVHX85qId2DK7",
+  "keys": {
+   "p256dh": "BOVOqNmBaFZ61tv0OQXqNLryIQmchlEFNa9hsPdpBEOq-ZsR6p2Wd-4_yCAkDOgiFDqvd2d5Oa_uq3Uxppu3Mn0",
+   "auth": "4xyXphRifGU2dbHku70ynw"
+  },
+  "device": "Win32 網頁",
+  "at": "2026-12-21T14:59:53.786Z"
  }
 ]
