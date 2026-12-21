@@ -88,7 +88,7 @@ async function round(first, req) {
         if (!r.ok) throw new Error('官網 HTTP ' + r.status);
         for (const p of (await r.json()).products || []) {
           const vs = p.variants || [];
-          v[p.title] = { in: vs.some(x => x.available), price: vs[0] && vs[0].price ? 'NT$' + Math.round(Number(vs[0].price)).toLocaleString() : '' };
+          v[p.title] = { in: vs.some(x => x.available), price: vs[0] && vs[0].price ? (w.cur || 'NT$') + Math.round(Number(vs[0].price)).toLocaleString() : '' };
         }
         if (!Object.keys(v).length) throw new Error('分類裡沒有商品（可能改版）');
         const was = (prev.variants) || {}, newly = Object.entries(v).filter(([k, x]) => x.in && was[k] && !was[k].in).map(([k]) => k);

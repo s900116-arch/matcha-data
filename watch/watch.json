@@ -12,5 +12,13 @@
   "kind": "shopify-collection",
   "url": "https://global.tokichi.jp/collections/matcha",
   "hide": true
+ },
+ {
+  "id": "ippodo-all",
+  "name": "一保堂 海外官網 全部抹茶",
+  "kind": "shopify-collection",
+  "url": "https://global.ippodo-tea.co.jp/collections/matcha",
+  "cur": "¥",
+  "hide": true
  }
 ]
