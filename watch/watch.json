@@ -20,5 +20,12 @@
   "url": "https://global.ippodo-tea.co.jp/collections/matcha",
   "cur": "¥",
   "hide": true
+ },
+ {
+  "id": "igeta-all",
+  "name": "お茶の井ヶ田 玉露・抹茶",
+  "kind": "shopserve-list",
+  "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
+  "hide": true
  }
 ]

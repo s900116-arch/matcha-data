@@ -77,6 +77,26 @@ async function round(first, req) {
   for (const w of watch) {
     if (w.until && today > w.until) { items[w.id] = { name: w.name, url: w.url, ended: true }; continue; }
     const prev = old[w.id] || {};
+    // ShopServe 商品列表頁（お茶の井ヶ田 喜久水庵）：每個商品一個 <h2 class="goods">，售完會寫「在庫 ×」
+    if (w.kind === 'shopserve-list') {
+      if (prev.at && Date.now() - prev.at < 60 * 60e3) { items[w.id] = { ...prev, name: w.name, url: w.url }; continue; }
+      try {
+        const r = await fetch(w.url + (w.url.includes('?') ? '&' : '?') + 't=' + Date.now(), { headers: { 'User-Agent': UA, 'Accept-Language': 'ja' } });
+        if (!r.ok) throw new Error('官網 HTTP ' + r.status);
+        const html = await r.text(), v = {};
+        for (const c of html.split(/<h2 class="goods">/).slice(1)) {
+          const n = (c.match(/<a[^>]*>([^<]+)<\/a>/) || [])[1]; if (!n) continue;
+          const name = ent(n).replace(/\s+/g, ' ').trim(), body = c.split('</td>')[0];
+          const pr = (body.match(/([\d,]+)円/) || [])[1];
+          v[name] = { in: !/在庫\s*×|品切|売切/.test(body), price: pr ? '¥' + pr : '' };
+        }
+        if (!Object.keys(v).length) throw new Error('看不懂列表頁（可能改版）');
+        const was = prev.variants || {}, newly = Object.entries(v).filter(([k, x]) => x.in && was[k] && !was[k].in).map(([k]) => k);
+        items[w.id] = { name: w.name, url: w.url, ok: true, at: Date.now(), anyIn: Object.values(v).some(x => x.in), variants: v, since: prev.since || new Date().toISOString() };
+        if (newly.length) await push(subs, V.data, { title: '🍵 補貨了！' + w.name, body: newly.join('、') + ' 現在有貨，快去看！', url: w.url, tag: w.id });
+      } catch (e) { items[w.id] = { ...prev, name: w.name, url: w.url, ok: false, at: Date.now(), err: e.message }; }
+      continue;
+    }
     // Shopify 整個分類（例如中村藤吉國際站的全部抹茶）：讀 /products.json，每款一列；任何一款從缺貨變有貨就推播
     if (w.kind === 'shopify-collection') {
       if (prev.at && Date.now() - prev.at < 60 * 60e3) { items[w.id] = { ...prev, name: w.name, url: w.url }; continue; }
