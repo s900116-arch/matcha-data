@@ -1,7 +1,7 @@
 // 鈞鈞抹茶帳・上架通知＋運送追蹤（QNAP 版）
 // 在家裡的 NAS 上執行：定時讀一次丸久國際官網的「抹茶列表頁」，
 // 追蹤清單裡的茶從缺貨變有貨，就推播到手機。
-// 另外每小時查一次茶櫃裡「運送中」包裹的物流（DHL 官方 API、日本郵局 EMS），有新進度就推播並寫到 track/status.json。
+// 另外每小時查一次茶櫃裡「運送中」包裹的物流（DHL 官方 API、日本郵局 EMS、7-11 交貨便），有新進度就推播並寫到 track/status.json。
 // 設定與狀態都放在私人 repo（matcha-data）：watch/watch.json、watch/status.json、push/*.json
 import webpush from 'web-push';
 
@@ -137,6 +137,7 @@ function shipsFrom(items) {
     const b = i.buy || ''; let m, car = '', no = '';
     if ((m = b.match(/DHL[^0-9]{0,20}(\d{10})/))) { car = 'DHL'; no = m[1]; }
     else if ((m = b.match(/\b([A-Z]{2}\d{9}[A-Z]{2})\b/))) { car = 'EMS'; no = m[1]; }
+    else if ((m = b.match(/(?:7-11|交貨便)[^A-Z]{0,30}\b([A-Z]\d{11})\b/))) { car = '7-11'; no = m[1]; }
     if (!no) continue;
     const k = car + ' ' + no; (G[k] = G[k] || { car, no, names: [] }).names.push(i.name);
   }
@@ -162,6 +163,21 @@ async function trackEMS(no) {
   const last = events[events.length - 1];
   return { events, status: last.s, delivered: /配達完了|お届け済み|交付済/.test(last.s), src: '日本郵局' };
 }
+// 7-11 交貨便：官方貨態頁帶單號就會直接顯示紀錄（不需驗證碼）
+async function track711(no) {
+  const r = await fetch(`https://eservice.7-11.com.tw/E-Tracking/search.aspx?CRM_PaymentNo=${no}&FLAG=40&FROM=C2CPlatform`, { headers: { 'User-Agent': UA, 'Accept-Language': 'zh-TW' } });
+  if (!r.ok) throw new Error('7-11 HTTP ' + r.status);
+  const txt = ent((await r.text()).replace(/<(br|\/p|\/li|\/tr|\/div|\/td|\/span)[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ')).replace(/[ \t]+/g, ' ');
+  const events = [], seen = new Set();
+  for (const m of txt.matchAll(/(\d{4}\/\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2})(?::\d{2})?\s*\n?\s*([^\n]{2,80})/g)) {
+    const t = m[1].replace(/\s+/, ' ').slice(5).replace('/', '-'), s2 = m[2].trim();
+    if (!s2 || /^\d{4}\//.test(s2) || seen.has(t + s2)) continue; seen.add(t + s2); events.push({ t, s: s2, loc: '' });
+  }
+  if (!events.length) throw new Error(txt.includes(no) ? '看不懂 7-11 的頁面（可能改版）' : '7-11 查無資料');
+  events.sort((a, b) => a.t.localeCompare(b.t));
+  const last = events[events.length - 1];
+  return { events, status: last.s, delivered: /已取件|取貨完成|取件完成|已完成取貨/.test(last.s), src: '7-11 交貨便' };
+}
 async function trackDHL(no) {
   if (!DHL_KEY) throw new Error('還沒設定 DHL_API_KEY');
   const r = await fetch(`https://api-eu.dhl.com/track/shipments?trackingNumber=${no}&service=express&language=zh`, { headers: { 'DHL-API-Key': DHL_KEY, Accept: 'application/json' } });
@@ -181,7 +197,7 @@ async function trackRound() {
   for (const [k, g] of Object.entries(G)) {
     const prev = old[k];
     try {
-      const r = g.car === 'DHL' ? await trackDHL(g.no) : await trackEMS(g.no);
+      const r = g.car === 'DHL' ? await trackDHL(g.no) : g.car === '7-11' ? await track711(g.no) : await trackEMS(g.no);
       ships[k] = { ...g, ok: true, ...r };
       const n0 = prev && prev.events ? prev.events.length : 0;
       if (prev && r.events.length > n0) {
