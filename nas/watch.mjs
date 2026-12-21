@@ -81,11 +81,22 @@ async function round(first, req) {
     if (w.kind === 'shopify-collection') {
       if (prev.at && Date.now() - prev.at < 60 * 60e3) { items[w.id] = { ...prev, name: w.name, url: w.url }; continue; }
       try {
-        const base = w.url.replace(/\/$/, '').split('?')[0];
-        const r = await fetch(base + '/products.json?limit=250', { headers: { 'User-Agent': UA, Accept: 'application/json' } });
-        if (!r.ok) throw new Error('官網 HTTP ' + r.status);
-        const ps = (await r.json()).products || [], v = {};
-        for (const p of ps) { const vs = p.variants || []; const inS = vs.some(x => x.available); const pr = vs[0] && vs[0].price ? '¥' + Number(vs[0].price).toLocaleString() : ''; v[p.title] = { in: inS, price: pr }; }
+        // 讀分類頁 HTML（和網頁上看到的一樣，依台灣市場顯示售完與台幣價）；products.json 的 available 不準，不用
+        const base = w.url.replace(/\/$/, '').split('?')[0], v = {};
+        for (let pg = 1; pg <= 3; pg++) {
+          const r = await fetch(base + '?page=' + pg + '&t=' + Date.now(), { headers: { 'User-Agent': UA, 'Accept-Language': 'zh-TW,en' } });
+          if (r.status === 429) throw new Error('官網 HTTP 429');
+          if (!r.ok) throw new Error('官網 HTTP ' + r.status);
+          const html = await r.text(); let n = 0;
+          for (const c of html.split(/<li[^>]*class="[^"]*grid__item/).slice(1)) {
+            const t = c.match(/class="card__heading[^"]*"[^>]*>\s*<a[^>]*>\s*([^<]+)/); if (!t) continue;
+            const name = ent(t[1].trim()); if (v[name]) continue;
+            const pr = (c.match(/price-item[^>]*>\s*([^<]*\d[^<]*)/) || [])[1] || '';
+            v[name] = { in: !/Sold out|sold-out|售完|已售罄/i.test(c), price: pr.trim().replace(/^\$([\d,]+)(\.00)?\s*TWD$/, 'NT$$$1') }; n++;
+          }
+          if (n < 1 || !/[?&]page=|pagination__item--next|rel="next"/.test(html)) break;
+          await new Promise(r => setTimeout(r, 1500));
+        }
         if (!Object.keys(v).length) throw new Error('分類裡沒有商品（可能改版）');
         const was = (prev.variants) || {}, newly = Object.entries(v).filter(([k, x]) => x.in && was[k] && !was[k].in).map(([k]) => k);
         const anyIn = Object.values(v).some(x => x.in);
