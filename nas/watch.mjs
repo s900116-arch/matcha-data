@@ -211,7 +211,11 @@ async function trackRound() {
         const e = r.events[r.events.length - 1];
         await push(S.data || [], V.data, { title: (r.delivered ? '📦 已送達！' : '📦 運送更新：') + g.names.join('、'), body: `${e.t} ${e.s}${e.loc ? '（' + e.loc + '）' : ''}`, url: 'https://s900116-arch.github.io/matcha-book/#ship', tag: 'track-' + g.no });
       }
-    } catch (e) { ships[k] = { ...(prev || {}), ...g, ok: false, err: e.message }; log('運送追蹤', k, e.message); }
+    } catch (e) {
+      // DHL 金鑰無效時，保留 Claude 讀 MyDHL 寫進來的紀錄，不標成失敗
+      if (g.car === 'DHL' && prev && prev.readAt) { ships[k] = { ...prev, names: g.names }; log('運送追蹤', k, e.message, '（保留 MyDHL 紀錄）'); }
+      else { ships[k] = { ...(prev || {}), ...g, ok: false, err: e.message }; log('運送追蹤', k, e.message); }
+    }
     await new Promise(r => setTimeout(r, 1500));
   }
   const strip = o => JSON.stringify(o);
