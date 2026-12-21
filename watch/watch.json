@@ -41,6 +41,7 @@
   "kind": "shopify-collection",
   "url": "https://www.yugen-kyoto.com/collections/matcha",
   "cur": "¥",
-  "hide": true
+  "hide": true,
+  "size": "30g"
  }
 ]

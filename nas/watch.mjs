@@ -128,7 +128,8 @@ async function round(first, req) {
         if (r.status === 429) throw new Error('官網 HTTP 429');
         if (!r.ok) throw new Error('官網 HTTP ' + r.status);
         for (const p of (await r.json()).products || []) {
-          const vs = p.variants || [];
+          // 有 size（例如 "30g"）就只看那個容量；沒有就看任一容量
+          const all = p.variants || [], pick = w.size ? all.filter(x => String(x.title || '').includes(w.size)) : [], vs = pick.length ? pick : all;
           v[p.title] = { in: vs.some(x => x.available), price: vs[0] && vs[0].price ? (w.cur || 'NT$') + Math.round(Number(vs[0].price)).toLocaleString() : '' };
         }
         if (!Object.keys(v).length) throw new Error('分類裡沒有商品（可能改版）');
