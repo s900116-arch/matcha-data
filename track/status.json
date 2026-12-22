@@ -151,13 +151,18 @@
      "t": "12-22 07:29",
      "s": "貨件已離開DHL設施",
      "loc": "TAIPEI - TAIWAN"
+    },
+    {
+     "t": "12-22 09:28",
+     "s": "已抵達DHL派送中心",
+     "loc": "TAIPEI CITY - TAIWAN"
     }
    ],
-   "status": "貨件已離開DHL設施 TAIPEI - TAIWAN",
+   "status": "已抵達DHL派送中心 TAIPEI CITY - TAIWAN",
    "delivered": false,
    "eta": "目前尚未更新預計送達日期",
    "src": "MyDHL（Claude 用瀏覽器讀取）",
-   "readAt": "2026-12-21T23:51:50.528799+00:00"
+   "readAt": "2026-12-22T02:04:53.124135+00:00"
   },
   "EMS EN560373184JP": {
    "car": "EMS",
