@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21T18:17:39.399Z",
+ "checked": "2026-12-22T01:15:20.426Z",
  "by": "nas",
  "ver": "50fa43c",
  "items": {
@@ -20,94 +20,94 @@
    },
    "since": "2026-12-19T11:50:59.866Z",
    "err": "官網 HTTP 429",
-   "at": 1797877057860
+   "at": 1797902119204
   },
   "tokichi-all": {
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
    "ok": true,
-   "at": 1797877058149,
+   "at": 1797902119451,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
      "in": true,
-     "price": "NT$3,476"
+     "price": "NT$3,469"
     },
     "Matcha Starter,100g Bag": {
      "in": true,
-     "price": "NT$1,966"
+     "price": "NT$1,962"
     },
     "Matcha Standard,100g Bag": {
      "in": true,
-     "price": "NT$3,886"
+     "price": "NT$3,879"
     },
     "Matcha Premium,100g Bag": {
      "in": true,
-     "price": "NT$6,690"
+     "price": "NT$6,678"
     },
     "Matcha Premium Hatsu-Mukashi “No.2”, 20g Can": {
      "in": true,
-     "price": "NT$12,671"
+     "price": "NT$12,648"
     },
     "Matcha Premium Hatsu-Mukashi “No.3”, 20g Can": {
      "in": true,
-     "price": "NT$8,447"
+     "price": "NT$8,432"
     },
     "Matcha Fuji-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$699"
+     "price": "NT$698"
     },
     "Matcha Ukishima-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$558"
+     "price": "NT$557"
     },
     "Matcha Sho-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,113"
+     "price": "NT$1,111"
     },
     "Matcha Seikan-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$952"
+     "price": "NT$950"
     },
     "Matcha Hiroha-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$952"
+     "price": "NT$950"
     },
     "Matcha Senun-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$952"
+     "price": "NT$950"
     },
     "Matcha Uji-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$2,737"
+     "price": "NT$2,732"
     },
     "Matcha Hatsu-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,966"
+     "price": "NT$1,962"
     },
     "Matcha Jingai-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,966"
+     "price": "NT$1,962"
     },
     "Matcha Seiko-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,966"
+     "price": "NT$1,962"
     },
     "Matcha Asagiri-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,966"
+     "price": "NT$1,962"
     },
     "Matcha Ato-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$3,886"
+     "price": "NT$3,879"
     },
     "Matcha Hatsu-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$4,928"
+     "price": "NT$4,919"
     },
     "Matcha Premium Hatsu-Mukashi “No.1”, 20g Can": {
      "in": true,
-     "price": "NT$16,894"
+     "price": "NT$16,864"
     }
    },
    "since": "2026-12-21T15:23:28.074Z"
@@ -116,7 +116,7 @@
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
    "ok": true,
-   "at": 1797877058342,
+   "at": 1797902119620,
    "anyIn": true,
    "variants": {
     "Matsu-no-kotobuki Special New Year's Matcha 20g Box": {
@@ -190,7 +190,7 @@
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": true,
-   "at": 1797877058772,
+   "at": 1797902119971,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -280,7 +280,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1797877059269,
+   "at": 1797902120309,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -338,7 +338,7 @@
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
    "ok": true,
-   "at": 1797877059399,
+   "at": 1797902120426,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
