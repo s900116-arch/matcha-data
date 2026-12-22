@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-22T15:50:51.739Z",
+ "checked": "2026-12-22T16:51:47.640Z",
  "by": "nas",
  "ver": "50fa43c",
  "items": {
   "yugen-kit": {
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
-   "ok": true,
-   "at": 1797954650190,
+   "ok": false,
+   "at": 1797958306044,
    "anyIn": false,
    "variants": {
     "ホワイト (白竹茶筅 & 白竹茶杓)": {
@@ -19,13 +19,14 @@
      "price": "16,273"
     }
    },
-   "since": "2026-12-19T11:50:59.866Z"
+   "since": "2026-12-19T11:50:59.866Z",
+   "err": "官網 HTTP 429"
   },
   "tokichi-all": {
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
    "ok": true,
-   "at": 1797954650445,
+   "at": 1797958306271,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
@@ -115,7 +116,7 @@
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
    "ok": true,
-   "at": 1797954650639,
+   "at": 1797958306488,
    "anyIn": true,
    "variants": {
     "Matsu-no-kotobuki Special New Year's Matcha 20g Box": {
@@ -189,7 +190,7 @@
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": true,
-   "at": 1797954651076,
+   "at": 1797958306931,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -279,7 +280,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1797954651612,
+   "at": 1797958307517,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -337,7 +338,7 @@
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
    "ok": true,
-   "at": 1797954651738,
+   "at": 1797958307639,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
