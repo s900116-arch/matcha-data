@@ -162,13 +162,18 @@
      "t": "12-22 10:27",
      "s": "運務員已在派送途中",
      "loc": "TAIPEI CITY - TAIWAN"
+    },
+    {
+     "t": "12-22 12:05",
+     "s": "已派送",
+     "loc": "SHIJR - TAIWAN"
     }
    ],
-   "status": "運務員已在派送途中",
-   "delivered": false,
+   "status": "已派送",
+   "delivered": true,
    "eta": "",
    "src": "MyDHL（Claude 用瀏覽器讀取）",
-   "readAt": "2026-12-22T02:53:41.570743+00:00"
+   "readAt": "2026-12-22T04:07:02.785870+00:00"
   },
   "EMS EN560373184JP": {
    "car": "EMS",
