@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T00:59:24.162Z",
+ "checked": "2026-12-23T02:06:01.483Z",
  "by": "nas",
  "ver": "50fa43c",
  "items": {
@@ -7,7 +7,7 @@
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
    "ok": false,
-   "at": 1797987562867,
+   "at": 1797991529790,
    "anyIn": false,
    "variants": {
     "ホワイト (白竹茶筅 & 白竹茶杓)": {
@@ -25,99 +25,98 @@
   "tokichi-all": {
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
-   "ok": false,
-   "at": 1797987563073,
+   "ok": true,
+   "at": 1797991530032,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
      "in": true,
-     "price": "NT$3,469"
+     "price": "NT$3,475"
     },
     "Matcha Starter,100g Bag": {
      "in": true,
-     "price": "NT$1,962"
+     "price": "NT$1,966"
     },
     "Matcha Standard,100g Bag": {
      "in": true,
-     "price": "NT$3,879"
+     "price": "NT$3,886"
     },
     "Matcha Premium,100g Bag": {
      "in": true,
-     "price": "NT$6,678"
+     "price": "NT$6,690"
     },
     "Matcha Premium Hatsu-Mukashi “No.2”, 20g Can": {
      "in": true,
-     "price": "NT$12,648"
+     "price": "NT$12,670"
     },
     "Matcha Premium Hatsu-Mukashi “No.3”, 20g Can": {
      "in": true,
-     "price": "NT$8,432"
+     "price": "NT$8,447"
     },
     "Matcha Fuji-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$698"
+     "price": "NT$699"
     },
     "Matcha Ukishima-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$557"
+     "price": "NT$558"
     },
     "Matcha Sho-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,111"
+     "price": "NT$1,113"
     },
     "Matcha Seikan-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$950"
+     "price": "NT$952"
     },
     "Matcha Hiroha-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$950"
+     "price": "NT$952"
     },
     "Matcha Senun-no-Shiro, 30g Can": {
      "in": true,
-     "price": "NT$950"
+     "price": "NT$952"
     },
     "Matcha Uji-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$2,732"
+     "price": "NT$2,737"
     },
     "Matcha Hatsu-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,962"
+     "price": "NT$1,966"
     },
     "Matcha Jingai-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,962"
+     "price": "NT$1,966"
     },
     "Matcha Seiko-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,962"
+     "price": "NT$1,966"
     },
     "Matcha Asagiri-no-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$1,962"
+     "price": "NT$1,966"
     },
     "Matcha Ato-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$3,879"
+     "price": "NT$3,886"
     },
     "Matcha Hatsu-Mukashi, 30g Can": {
      "in": true,
-     "price": "NT$4,919"
+     "price": "NT$4,927"
     },
     "Matcha Premium Hatsu-Mukashi “No.1”, 20g Can": {
      "in": true,
-     "price": "NT$16,864"
+     "price": "NT$16,893"
     }
    },
-   "since": "2026-12-21T15:23:28.074Z",
-   "err": "官網 HTTP 429"
+   "since": "2026-12-21T15:23:28.074Z"
   },
   "ippodo-all": {
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
    "ok": true,
-   "at": 1797987563265,
+   "at": 1797991530246,
    "anyIn": true,
    "variants": {
     "Matsu-no-kotobuki Special New Year's Matcha 20g Box": {
@@ -191,7 +190,7 @@
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": true,
-   "at": 1797987563600,
+   "at": 1797991560856,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -281,7 +280,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1797987564044,
+   "at": 1797991561321,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -339,7 +338,7 @@
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
    "ok": true,
-   "at": 1797987564161,
+   "at": 1797991561483,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
