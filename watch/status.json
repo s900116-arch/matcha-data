@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T10:22:33.193Z",
+ "checked": "2026-12-23T12:24:51.824Z",
  "by": "nas",
  "ver": "98f4d18",
  "items": {
@@ -7,7 +7,7 @@
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
    "ok": false,
-   "at": 1798021351375,
+   "at": 1798028690056,
    "anyIn": false,
    "variants": {
     "ホワイト (白竹茶筅 & 白竹茶杓)": {
@@ -26,7 +26,7 @@
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
    "ok": true,
-   "at": 1798021351602,
+   "at": 1798028690300,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
@@ -176,7 +176,7 @@
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
    "ok": true,
-   "at": 1798021351899,
+   "at": 1798028690472,
    "anyIn": true,
    "variants": {
     "Matsu-no-kotobuki Special New Year's Matcha 20g Box": {
@@ -298,7 +298,7 @@
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": true,
-   "at": 1798021352357,
+   "at": 1798028690938,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -388,7 +388,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1798021352799,
+   "at": 1798028691424,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -445,8 +445,8 @@
   "yugen-matcha": {
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
-   "ok": true,
-   "at": 1798021352940,
+   "ok": false,
+   "at": 1798028691507,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
@@ -498,13 +498,14 @@
      "price": "¥9,167"
     }
    },
-   "since": "2026-12-21T16:09:44.030Z"
+   "since": "2026-12-21T16:09:44.030Z",
+   "err": "官網 HTTP 429"
   },
   "yamamasa-all": {
    "name": "山政小山園 抹茶",
    "url": "https://yamamasa-koyamaen.com/collections/matcha",
    "ok": true,
-   "at": 1798021353193,
+   "at": 1798028691824,
    "anyIn": true,
    "variants": {
     "【抹茶】小倉山（おぐらやま）": {
@@ -783,15 +784,6 @@
      "in": true,
      "price": "¥1,404"
     },
-    "【武者小路千家】奏の白（かなでのしろ）": {
-     "sizes": {
-      "30g缶": true,
-      "150g缶": false,
-      "100g袋": false
-     },
-     "in": true,
-     "price": "¥2,808"
-    },
     "【江戸千家】雪華の昔（せっかのむかし）": {
      "sizes": {
       "30g缶": false,
@@ -800,6 +792,15 @@
      },
      "in": false,
      "price": "¥4,428"
+    },
+    "【武者小路千家】奏の白（かなでのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
+     "in": true,
+     "price": "¥2,808"
     },
     "【裏千家】葉室の昔（はむろのむかし）": {
      "sizes": {
