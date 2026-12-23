@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T03:51:55.982Z",
+ "checked": "2026-12-23T04:42:45.630Z",
  "by": "nas",
  "ver": "15ed438",
  "items": {
@@ -7,7 +7,7 @@
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
    "ok": false,
-   "at": 1797997358497,
+   "at": 1798000963649,
    "anyIn": false,
    "variants": {
     "ホワイト (白竹茶筅 & 白竹茶杓)": {
@@ -26,86 +26,146 @@
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
    "ok": true,
-   "at": 1797997358711,
+   "at": 1798000963905,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
+     "sizes": {
+      "(100g x 2)": true
+     },
      "in": true,
      "price": "NT$3,475"
     },
     "Matcha Starter,100g Bag": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$1,966"
     },
     "Matcha Standard,100g Bag": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$3,886"
     },
     "Matcha Premium,100g Bag": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$6,690"
     },
     "Matcha Premium Hatsu-Mukashi “No.2”, 20g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$12,670"
     },
     "Matcha Premium Hatsu-Mukashi “No.3”, 20g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$8,447"
     },
     "Matcha Fuji-no-Shiro, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$699"
     },
     "Matcha Ukishima-no-Shiro, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$558"
     },
     "Matcha Sho-no-Mukashi, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$1,113"
     },
     "Matcha Seikan-no-Shiro, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$952"
     },
     "Matcha Hiroha-no-Shiro, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$952"
     },
     "Matcha Senun-no-Shiro, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$952"
     },
     "Matcha Uji-no-Mukashi, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$2,737"
     },
     "Matcha Hatsu-no-Mukashi, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$1,966"
     },
     "Matcha Jingai-no-Mukashi, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$1,966"
     },
     "Matcha Seiko-no-Mukashi, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$1,966"
     },
     "Matcha Asagiri-no-Mukashi, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$1,966"
     },
     "Matcha Ato-Mukashi, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$3,886"
     },
     "Matcha Hatsu-Mukashi, 30g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$4,927"
     },
     "Matcha Premium Hatsu-Mukashi “No.1”, 20g Can": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "NT$16,893"
     }
@@ -116,70 +176,118 @@
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
    "ok": true,
-   "at": 1797997358862,
+   "at": 1798000964293,
    "anyIn": true,
    "variants": {
     "Matsu-no-kotobuki Special New Year's Matcha 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥4,000"
     },
     "Shokei Special New Year's Matcha  20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥2,500"
     },
     "Kanza 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥15,000"
     },
     "Kuon 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥9,000"
     },
     "Ummon-no-mukashi 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥5,000"
     },
     "Shoin-no-mukashi 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥4,000"
     },
     "Sayaka-no-mukashi 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥2,800"
     },
     "Kan-no-shiro 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥2,000"
     },
     "Ikuyo-no-mukashi 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥1,400"
     },
     "Wakaki-shiro 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥1,000"
     },
     "Hatsu-mukashi 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥800"
     },
     "Matcha To-Go Packets (2g x 10 packets)": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥1,800"
     },
     "Organic Matcha 20g Box": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥1,800"
     },
     "Uji-Shimizu 400g Bag": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥1,200"
     },
     "Ikuyo-no-mukashi 100g Bag": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥7,000"
     },
     "Sayaka-no-mukashi 100g Bag": {
+     "sizes": {
+      "Default Title": true
+     },
      "in": true,
      "price": "¥14,000"
     }
@@ -190,7 +298,7 @@
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": true,
-   "at": 1797997359299,
+   "at": 1798000964759,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -280,7 +388,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1797997359797,
+   "at": 1798000965156,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -338,22 +446,54 @@
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
    "ok": true,
-   "at": 1797997359916,
+   "at": 1798000965290,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
+     "sizes": {
+      "30g(缶)": true,
+      "50g(銀袋)": true,
+      "80g(30g+50g)": true,
+      "150g(50g×3)": true,
+      "250g(50g×5) 2%OFF": true,
+      "500g(50g×10) 5%OFF": true
+     },
      "in": true,
      "price": "¥1,991"
     },
     "抹茶 #1｜YUGEN オリジナルブレンド": {
+     "sizes": {
+      "30g(缶)": true,
+      "50g(銀袋)": true,
+      "80g(30g+50g)": true,
+      "150g(50g×3)": true,
+      "250g(50g×5) 2%OFF": true,
+      "500g(50g×10) 5%OFF": true
+     },
      "in": true,
      "price": "¥2,917"
     },
     "抹茶 #2｜YUGEN オリジナルブレンド": {
+     "sizes": {
+      "30g(缶)": true,
+      "50g(銀袋)": true,
+      "80g(30g+50g)": true,
+      "150g(50g×3)": true,
+      "250g(50g×5) 2%OFF": true,
+      "500g(50g×10) 5%OFF": true
+     },
      "in": true,
      "price": "¥4,723"
     },
     "抹茶 #3｜YUGEN オリジナルブレンド": {
+     "sizes": {
+      "30g(缶)": true,
+      "50g(銀袋)": false,
+      "80g(30g+50g)": false,
+      "150g(50g×3)": false,
+      "250g(50g×5) 2%OFF": false,
+      "500g(50g×10) 5%OFF": false
+     },
      "in": true,
      "price": "¥9,167"
     }
@@ -364,170 +504,384 @@
    "name": "山政小山園 抹茶",
    "url": "https://yamamasa-koyamaen.com/collections/matcha",
    "ok": true,
-   "at": 1797997360198,
+   "at": 1798000965630,
    "anyIn": true,
    "variants": {
     "【抹茶】小倉山（おぐらやま）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥2,808"
     },
     "【抹茶】式部の昔（しきぶのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥3,348"
     },
     "【抹茶】さみどり": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥1,728"
     },
     "【抹茶】松風（まつかぜ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥1,404"
     },
     "【抹茶】四方の薫（よものかおり）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥2,268"
     },
     "【焙じ茶パウダー】Rich": {
+     "sizes": {
+      "100g袋": false,
+      "1kg袋": false
+     },
      "in": false,
      "price": "¥1,566"
     },
     "【抹茶】先陣の昔（せんじんのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥3,888"
     },
     "【焙じ茶パウダー】焦がし": {
+     "sizes": {
+      "100g袋": false,
+      "1kg袋": false
+     },
      "in": false,
      "price": "¥1,296"
     },
     "【抹茶】槇の白（まきのしろ）": {
+     "sizes": {
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": true
+     },
      "in": true,
      "price": "¥5,346"
     },
     "【抹茶】天王山（てんのうざん）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥4,428"
     },
     "【食品用抹茶】加工用特A": {
+     "sizes": {
+      "300g缶": false,
+      "100g袋": true,
+      "500g袋": false,
+      "1㎏袋": false
+     },
      "in": true,
      "price": "¥8,208"
     },
     "【季節の抹茶】口切抹茶「壺錦(つぼにしき)」": {
+     "sizes": {
+      "30g缶": true
+     },
      "in": true,
      "price": "¥3,456"
     },
     "【令和八年 新抹茶】「若葉（わかば）」": {
+     "sizes": {
+      "30g缶": false
+     },
      "in": false,
      "price": "¥3,348"
     },
     "【季節の抹茶】抹茶大福茶「恭賀(きょうが)」": {
+     "sizes": {
+      "30g缶": true
+     },
      "in": true,
      "price": "¥3,348"
     },
     "【季節の抹茶】冷用抹茶「涼風(りょうふう)」": {
+     "sizes": {
+      "30g缶": false
+     },
      "in": false,
      "price": "¥2,862"
     },
     "【裏千家】苔の白（こけのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥2,808"
     },
     "【抹茶】スターターセット（小倉山30g缶）": {
+     "sizes": {
+      "①茶道": true,
+      "②リラックス": true,
+      "③目覚め": true,
+      "④グリーン": true,
+      "⑤精神集中": true,
+      "⑥パーティ": true
+     },
      "in": true,
      "price": "¥6,050"
     },
     "【抹茶】星雲（せいうん）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥5,508"
     },
     "【食品用抹茶】加工用特Ｂ": {
+     "sizes": {
+      "300g缶": false,
+      "100g袋": true,
+      "500g袋": false,
+      "1㎏袋": false
+     },
      "in": true,
      "price": "¥5,940"
     },
     "【抹茶】神楽殿（かぐらでん）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥8,208"
     },
     "【江戸千家】深雪の白（みゆきのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥2,808"
     },
     "【裏千家】神尾の白（かみおのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥3,348"
     },
     "【表千家】音羽の白（おとわのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥2,808"
     },
     "【宗徧流】嵯峨野（さがの）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥2,808"
     },
     "【裏千家】悠和の白（ゆうわのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥3,348"
     },
     "【抹茶】茶寿の昔（ちゃじゅのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥16,200"
     },
     "【宗徧流】鳴滝の白（なるたきのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥3,348"
     },
     "【表千家】都賀乃尾（とがのお）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥2,808"
     },
     "【表千家】栂の白（とがのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥3,348"
     },
     "【抹茶】一服パック（小倉山）": {
+     "sizes": {
+      "茶道": true,
+      "リラックス": true,
+      "目覚め": true,
+      "グリーン": true,
+      "精神集中": true,
+      "パーティ": true
+     },
      "in": true,
      "price": "¥1,404"
     },
     "【武者小路千家】奏の白（かなでのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥2,808"
     },
     "【江戸千家】雪華の昔（せっかのむかし）": {
+     "sizes": {
+      "30g缶": false,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": false,
      "price": "¥4,428"
     },
     "【裏千家】葉室の昔（はむろのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥4,428"
     },
     "【抹茶】香寿賀の昔（かすがのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥10,800"
     },
     "【表千家】深瀬の昔（ふかせのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥4,428"
     },
     "【裏千家】千里の昔（せんりのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥5,508"
     },
     "【表千家】水明の昔（すいめいのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥4,428"
     },
     "【武者小路千家】宇治上の昔（うじかみのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥4,428"
     },
     "【抹茶】スターターセット（小倉山一服パック入）": {
+     "sizes": {
+      "①茶道": true,
+      "②リラックス": true,
+      "③目覚め": true,
+      "④グリーン": true,
+      "⑤精神集中": true,
+      "⑥パーティ": true
+     },
      "in": true,
      "price": "¥4,510"
     },
     "【宗徧流】三宝の昔（さんぽうのむかし）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": true,
      "price": "¥4,428"
     },
     "【表千家】葉上の昔（はがみのむかし）": {
+     "sizes": {
+      "30g缶": false,
+      "150g缶": false,
+      "100g袋": false
+     },
      "in": false,
      "price": "¥5,508"
     }
