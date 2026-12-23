@@ -199,7 +199,7 @@ function shipsFrom(items) {
   const G = {};
   for (const i of items || []) {
     if (i.st !== 'ship') continue;
-    const b = i.buy || ''; let m, car = '', no = '';
+    const b = (i.trk ? i.trk + '・' : '') + (i.buy || ''); let m, car = '', no = '';
     if ((m = b.match(/DHL[^0-9]{0,20}(\d{10})/))) { car = 'DHL'; no = m[1]; }
     else if ((m = b.match(/\b([A-Z]{2}\d{9}[A-Z]{2})\b/))) { car = 'EMS'; no = m[1]; }
     else if ((m = b.match(/(?:7-11|交貨便)[^A-Z]{0,30}\b([A-Z]\d{11})\b/))) { car = '7-11'; no = m[1]; }
