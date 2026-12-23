@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-23T13:25:45.504Z",
+ "checked": "2026-12-23T14:46:57.119Z",
  "by": "nas",
  "ver": "98f4d18",
  "items": {
   "yugen-kit": {
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
-   "ok": false,
-   "at": 1798032343644,
+   "ok": true,
+   "at": 1798037215323,
    "anyIn": false,
    "variants": {
     "ホワイト (白竹茶筅 & 白竹茶杓)": {
@@ -19,14 +19,13 @@
      "price": "16,273"
     }
    },
-   "since": "2026-12-19T11:50:59.866Z",
-   "err": "官網 HTTP 429"
+   "since": "2026-12-19T11:50:59.866Z"
   },
   "tokichi-all": {
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
    "ok": true,
-   "at": 1798032343872,
+   "at": 1798037215543,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
@@ -176,7 +175,7 @@
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
    "ok": true,
-   "at": 1798032344076,
+   "at": 1798037215751,
    "anyIn": true,
    "variants": {
     "Matsu-no-kotobuki Special New Year's Matcha 20g Box": {
@@ -298,7 +297,7 @@
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": true,
-   "at": 1798032344547,
+   "at": 1798037216225,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -388,7 +387,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1798032345070,
+   "at": 1798037216666,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -446,7 +445,7 @@
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
    "ok": true,
-   "at": 1798032345211,
+   "at": 1798037216822,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
@@ -504,7 +503,7 @@
    "name": "山政小山園 抹茶",
    "url": "https://yamamasa-koyamaen.com/collections/matcha",
    "ok": true,
-   "at": 1798032345502,
+   "at": 1798037217119,
    "anyIn": true,
    "variants": {
     "【抹茶】小倉山（おぐらやま）": {
