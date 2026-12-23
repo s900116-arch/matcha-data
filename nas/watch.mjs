@@ -271,6 +271,15 @@ async function trackRound() {
     if (g.car === 'DHL' && !DHL_KEY) { if (prev) ships[k] = { ...prev, names: g.names }; continue; }
     try {
       const r = g.car === 'DHL' ? await trackDHL(g.no) : g.car === '7-11' ? await track711(g.no) : await trackEMS(g.no);
+      // EMS：日本境內照日本郵便；到台灣後照中華郵政（Claude 依你貼的中華郵政頁面寫進 cp）。中華郵政還沒更新到的新進度，暫時沿用日本郵便
+      if (g.car === 'EMS' && prev && prev.cp && (prev.cp.events || []).length) {
+        const TW = e => /TAIWAN|台灣|臺灣/.test(e.loc || '');
+        const tw = prev.cp.events.filter(e => !/^日本/.test(e.loc || '')).map(e => ({ ...e, src: '中華郵政' }));
+        const twLast = tw.length ? tw[tw.length - 1].t : '';
+        const jp = r.events.filter(e => !TW(e) || e.t > twLast).map(e => ({ ...e, src: '日本郵便' }));
+        r.events = [...jp, ...tw].sort((a, b) => a.t.localeCompare(b.t));
+        const L = r.events[r.events.length - 1]; r.status = L.s; r.src = '日本郵便（日本）＋中華郵政（台灣）';
+      }
       ships[k] = { ...g, ok: true, ...r, ...(prev && prev.cp ? { cp: prev.cp } : {}) };
       const n0 = prev && prev.events ? prev.events.length : 0;
       if (prev && r.events.length > n0) {
