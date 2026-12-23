@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T20:52:22.279Z",
+ "checked": "2026-12-23T21:53:15.200Z",
  "by": "nas",
  "ver": "98f4d18",
  "items": {
@@ -7,7 +7,7 @@
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
    "ok": false,
-   "at": 1798059140502,
+   "at": 1798062793487,
    "anyIn": false,
    "variants": {
     "ホワイト (白竹茶筅 & 白竹茶杓)": {
@@ -25,8 +25,8 @@
   "tokichi-all": {
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
-   "ok": false,
-   "at": 1798059140689,
+   "ok": true,
+   "at": 1798062793746,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
@@ -170,14 +170,13 @@
      "price": "NT$16,893"
     }
    },
-   "since": "2026-12-21T15:23:28.074Z",
-   "err": "官網 HTTP 429"
+   "since": "2026-12-21T15:23:28.074Z"
   },
   "ippodo-all": {
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
    "ok": true,
-   "at": 1798059140835,
+   "at": 1798062793999,
    "anyIn": true,
    "variants": {
     "Matsu-no-kotobuki Special New Year's Matcha 20g Box": {
@@ -299,7 +298,7 @@
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": true,
-   "at": 1798059141283,
+   "at": 1798062794451,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -389,7 +388,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1798059141896,
+   "at": 1798062794952,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -446,8 +445,8 @@
   "yugen-matcha": {
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
-   "ok": true,
-   "at": 1798059142035,
+   "ok": false,
+   "at": 1798062795028,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
@@ -499,13 +498,14 @@
      "price": "¥9,167"
     }
    },
-   "since": "2026-12-21T16:09:44.030Z"
+   "since": "2026-12-21T16:09:44.030Z",
+   "err": "官網 HTTP 429"
   },
   "yamamasa-all": {
    "name": "山政小山園 抹茶",
    "url": "https://yamamasa-koyamaen.com/collections/matcha",
-   "ok": true,
-   "at": 1798059142278,
+   "ok": false,
+   "at": 1798062795200,
    "anyIn": true,
    "variants": {
     "【抹茶】小倉山（おぐらやま）": {
@@ -887,7 +887,8 @@
      "price": "¥5,508"
     }
    },
-   "since": "2026-12-23T03:42:40.198Z"
+   "since": "2026-12-23T03:42:40.198Z",
+   "err": "官網 HTTP 429"
   }
  }
 }
