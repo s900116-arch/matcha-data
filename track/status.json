@@ -52,9 +52,10 @@
      "loc": "TAIPEI・TAIWAN"
     }
    ],
-   "status": "国際交換局から発送",
+   "status": "国際交換局から発送（TAIPEI）",
    "delivered": false,
-   "src": "日本郵局"
+   "src": "日本郵局",
+   "readAt": "2026-12-23T03:53:41.500055+00:00"
   }
  }
 }
