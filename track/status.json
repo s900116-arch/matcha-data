@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T05:53:14.624Z",
+ "checked": "2026-12-23T07:54:07.963Z",
  "by": "nas",
  "ships": {
   "EMS EN560373184JP": {
@@ -50,10 +50,15 @@
      "t": "12-23 07:59",
      "s": "国際交換局から発送",
      "loc": "TAIPEI・TAIWAN"
+    },
+    {
+     "t": "12-23 14:08",
+     "s": "お届け済み",
+     "loc": "TAIWAN"
     }
    ],
-   "status": "国際交換局から発送",
-   "delivered": false,
+   "status": "お届け済み",
+   "delivered": true,
    "src": "日本郵局"
   }
  }
