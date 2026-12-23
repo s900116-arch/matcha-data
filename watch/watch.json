@@ -43,5 +43,13 @@
   "cur": "¥",
   "hide": true,
   "size": "30g"
+ },
+ {
+  "id": "yamamasa-all",
+  "name": "山政小山園 抹茶",
+  "kind": "shopify-collection",
+  "url": "https://yamamasa-koyamaen.com/collections/matcha",
+  "cur": "¥",
+  "hide": true
  }
 ]

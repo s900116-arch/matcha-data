@@ -130,7 +130,7 @@ async function round(first, req) {
         for (const p of (await r.json()).products || []) {
           // 有 size（例如 "30g"）就只看那個容量；沒有就看任一容量
           const all = p.variants || [], pick = w.size ? all.filter(x => String(x.title || '').includes(w.size)) : [], vs = pick.length ? pick : all;
-          v[p.title] = { in: vs.some(x => x.available), price: vs[0] && vs[0].price ? (w.cur || 'NT$') + Math.round(Number(vs[0].price)).toLocaleString() : '' };
+          v[p.title] = { sizes: Object.fromEntries(all.map(x => [String(x.title || ''), !!x.available])), in: vs.some(x => x.available), price: vs[0] && vs[0].price ? (w.cur || 'NT$') + Math.round(Number(vs[0].price)).toLocaleString() : '' };
         }
         if (!Object.keys(v).length) throw new Error('分類裡沒有商品（可能改版）');
         const was = (prev.variants) || {}, newly = Object.entries(v).filter(([k, x]) => x.in && was[k] && !was[k].in).map(([k]) => k);
