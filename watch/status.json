@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T02:06:01.483Z",
+ "checked": "2026-12-23T03:42:40.199Z",
  "by": "nas",
  "ver": "50fa43c",
  "items": {
@@ -7,7 +7,7 @@
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
    "ok": false,
-   "at": 1797991529790,
+   "at": 1797997358497,
    "anyIn": false,
    "variants": {
     "ホワイト (白竹茶筅 & 白竹茶杓)": {
@@ -26,7 +26,7 @@
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
    "ok": true,
-   "at": 1797991530032,
+   "at": 1797997358711,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
@@ -116,7 +116,7 @@
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
    "ok": true,
-   "at": 1797991530246,
+   "at": 1797997358862,
    "anyIn": true,
    "variants": {
     "Matsu-no-kotobuki Special New Year's Matcha 20g Box": {
@@ -190,7 +190,7 @@
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": true,
-   "at": 1797991560856,
+   "at": 1797997359299,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -280,7 +280,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1797991561321,
+   "at": 1797997359797,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -338,7 +338,7 @@
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
    "ok": true,
-   "at": 1797991561483,
+   "at": 1797997359916,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
@@ -359,6 +359,180 @@
     }
    },
    "since": "2026-12-21T16:09:44.030Z"
+  },
+  "yamamasa-all": {
+   "name": "山政小山園 抹茶",
+   "url": "https://yamamasa-koyamaen.com/collections/matcha",
+   "ok": true,
+   "at": 1797997360198,
+   "anyIn": true,
+   "variants": {
+    "【抹茶】小倉山（おぐらやま）": {
+     "in": true,
+     "price": "¥2,808"
+    },
+    "【抹茶】式部の昔（しきぶのむかし）": {
+     "in": true,
+     "price": "¥3,348"
+    },
+    "【抹茶】さみどり": {
+     "in": true,
+     "price": "¥1,728"
+    },
+    "【抹茶】松風（まつかぜ）": {
+     "in": true,
+     "price": "¥1,404"
+    },
+    "【抹茶】四方の薫（よものかおり）": {
+     "in": true,
+     "price": "¥2,268"
+    },
+    "【焙じ茶パウダー】Rich": {
+     "in": false,
+     "price": "¥1,566"
+    },
+    "【抹茶】先陣の昔（せんじんのむかし）": {
+     "in": true,
+     "price": "¥3,888"
+    },
+    "【焙じ茶パウダー】焦がし": {
+     "in": false,
+     "price": "¥1,296"
+    },
+    "【抹茶】槇の白（まきのしろ）": {
+     "in": true,
+     "price": "¥5,346"
+    },
+    "【抹茶】天王山（てんのうざん）": {
+     "in": true,
+     "price": "¥4,428"
+    },
+    "【食品用抹茶】加工用特A": {
+     "in": true,
+     "price": "¥8,208"
+    },
+    "【季節の抹茶】口切抹茶「壺錦(つぼにしき)」": {
+     "in": true,
+     "price": "¥3,456"
+    },
+    "【令和八年 新抹茶】「若葉（わかば）」": {
+     "in": false,
+     "price": "¥3,348"
+    },
+    "【季節の抹茶】抹茶大福茶「恭賀(きょうが)」": {
+     "in": true,
+     "price": "¥3,348"
+    },
+    "【季節の抹茶】冷用抹茶「涼風(りょうふう)」": {
+     "in": false,
+     "price": "¥2,862"
+    },
+    "【裏千家】苔の白（こけのしろ）": {
+     "in": true,
+     "price": "¥2,808"
+    },
+    "【抹茶】スターターセット（小倉山30g缶）": {
+     "in": true,
+     "price": "¥6,050"
+    },
+    "【抹茶】星雲（せいうん）": {
+     "in": true,
+     "price": "¥5,508"
+    },
+    "【食品用抹茶】加工用特Ｂ": {
+     "in": true,
+     "price": "¥5,940"
+    },
+    "【抹茶】神楽殿（かぐらでん）": {
+     "in": true,
+     "price": "¥8,208"
+    },
+    "【江戸千家】深雪の白（みゆきのしろ）": {
+     "in": true,
+     "price": "¥2,808"
+    },
+    "【裏千家】神尾の白（かみおのしろ）": {
+     "in": true,
+     "price": "¥3,348"
+    },
+    "【表千家】音羽の白（おとわのしろ）": {
+     "in": true,
+     "price": "¥2,808"
+    },
+    "【宗徧流】嵯峨野（さがの）": {
+     "in": true,
+     "price": "¥2,808"
+    },
+    "【裏千家】悠和の白（ゆうわのしろ）": {
+     "in": true,
+     "price": "¥3,348"
+    },
+    "【抹茶】茶寿の昔（ちゃじゅのむかし）": {
+     "in": true,
+     "price": "¥16,200"
+    },
+    "【宗徧流】鳴滝の白（なるたきのしろ）": {
+     "in": true,
+     "price": "¥3,348"
+    },
+    "【表千家】都賀乃尾（とがのお）": {
+     "in": true,
+     "price": "¥2,808"
+    },
+    "【表千家】栂の白（とがのしろ）": {
+     "in": true,
+     "price": "¥3,348"
+    },
+    "【抹茶】一服パック（小倉山）": {
+     "in": true,
+     "price": "¥1,404"
+    },
+    "【武者小路千家】奏の白（かなでのしろ）": {
+     "in": true,
+     "price": "¥2,808"
+    },
+    "【江戸千家】雪華の昔（せっかのむかし）": {
+     "in": false,
+     "price": "¥4,428"
+    },
+    "【裏千家】葉室の昔（はむろのむかし）": {
+     "in": true,
+     "price": "¥4,428"
+    },
+    "【抹茶】香寿賀の昔（かすがのむかし）": {
+     "in": true,
+     "price": "¥10,800"
+    },
+    "【表千家】深瀬の昔（ふかせのむかし）": {
+     "in": true,
+     "price": "¥4,428"
+    },
+    "【裏千家】千里の昔（せんりのむかし）": {
+     "in": true,
+     "price": "¥5,508"
+    },
+    "【表千家】水明の昔（すいめいのむかし）": {
+     "in": true,
+     "price": "¥4,428"
+    },
+    "【武者小路千家】宇治上の昔（うじかみのむかし）": {
+     "in": true,
+     "price": "¥4,428"
+    },
+    "【抹茶】スターターセット（小倉山一服パック入）": {
+     "in": true,
+     "price": "¥4,510"
+    },
+    "【宗徧流】三宝の昔（さんぽうのむかし）": {
+     "in": true,
+     "price": "¥4,428"
+    },
+    "【表千家】葉上の昔（はがみのむかし）": {
+     "in": false,
+     "price": "¥5,508"
+    }
+   },
+   "since": "2026-12-23T03:42:40.198Z"
   }
  }
 }
