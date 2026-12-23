@@ -271,7 +271,7 @@ async function trackRound() {
     if (g.car === 'DHL' && !DHL_KEY) { if (prev) ships[k] = { ...prev, names: g.names }; continue; }
     try {
       const r = g.car === 'DHL' ? await trackDHL(g.no) : g.car === '7-11' ? await track711(g.no) : await trackEMS(g.no);
-      ships[k] = { ...g, ok: true, ...r };
+      ships[k] = { ...g, ok: true, ...r, ...(prev && prev.cp ? { cp: prev.cp } : {}) };
       const n0 = prev && prev.events ? prev.events.length : 0;
       if (prev && r.events.length > n0) {
         const e = r.events[r.events.length - 1];
