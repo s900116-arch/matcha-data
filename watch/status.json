@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T14:08:47.324Z",
+ "checked": "2026-12-24T15:09:49.685Z",
  "by": "nas",
  "ver": "98f4d18",
  "items": {
@@ -7,7 +7,7 @@
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
    "ok": false,
-   "at": 1798121315499,
+   "at": 1798124978239,
    "anyIn": false,
    "variants": {
     "ホワイト (白竹茶筅 & 白竹茶杓)": {
@@ -25,8 +25,8 @@
   "tokichi-all": {
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
-   "ok": true,
-   "at": 1798121315750,
+   "ok": false,
+   "at": 1798124978407,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
@@ -170,13 +170,14 @@
      "price": "NT$16,866"
     }
    },
-   "since": "2026-12-21T15:23:28.074Z"
+   "since": "2026-12-21T15:23:28.074Z",
+   "err": "官網 HTTP 429"
   },
   "ippodo-all": {
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
    "ok": true,
-   "at": 1798121316032,
+   "at": 1798124978579,
    "anyIn": true,
    "variants": {
     "Sayaka-no-mukashi 100g Bag": {
@@ -298,7 +299,7 @@
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": false,
-   "at": 1798121326521,
+   "at": 1798124988726,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -389,7 +390,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1798121327017,
+   "at": 1798124989224,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -447,7 +448,7 @@
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
    "ok": false,
-   "at": 1798121327142,
+   "at": 1798124989347,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
@@ -505,8 +506,8 @@
   "yamamasa-all": {
    "name": "山政小山園 抹茶",
    "url": "https://yamamasa-koyamaen.com/collections/matcha",
-   "ok": false,
-   "at": 1798121327323,
+   "ok": true,
+   "at": 1798124989685,
    "anyIn": true,
    "variants": {
     "【抹茶】小倉山（おぐらやま）": {
@@ -888,8 +889,7 @@
      "price": "¥5,508"
     }
    },
-   "since": "2026-12-23T03:42:40.198Z",
-   "err": "官網 HTTP 429"
+   "since": "2026-12-23T03:42:40.198Z"
   }
  }
 }
