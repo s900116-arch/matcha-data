@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26T11:55:24.792Z",
+ "checked": "2026-12-27T00:32:28.012Z",
  "by": "nas",
  "ver": "98f4d18",
  "items": {
@@ -7,7 +7,7 @@
    "name": "YUGEN 片口抹茶碗 抹茶套組",
    "url": "https://www.yugen-kyoto.com/products/tea-tool-katakuchi-matcha-brewing-kit",
    "ok": true,
-   "at": 1798286113394,
+   "at": 1798331536524,
    "anyIn": false,
    "variants": {
     "ホワイト (白竹茶筅 & 白竹茶杓)": {
@@ -24,8 +24,8 @@
   "tokichi-all": {
    "name": "中村藤吉 國際官網 全部抹茶",
    "url": "https://global.tokichi.jp/collections/matcha",
-   "ok": false,
-   "at": 1798286113545,
+   "ok": true,
+   "at": 1798331536781,
    "anyIn": true,
    "variants": {
     "Matcha Starter,100g Bag 2-bag set": {
@@ -33,7 +33,7 @@
       "(100g x 2)": true
      },
      "in": true,
-     "price": "NT$3,462"
+     "price": "NT$3,461"
     },
     "Matcha Starter,100g Bag": {
      "sizes": {
@@ -159,7 +159,7 @@
       "Default Title": true
      },
      "in": true,
-     "price": "NT$4,908"
+     "price": "NT$4,907"
     },
     "Matcha Premium Hatsu-Mukashi “No.1”, 20g Can": {
      "sizes": {
@@ -169,14 +169,13 @@
      "price": "NT$16,825"
     }
    },
-   "since": "2026-12-21T15:23:28.074Z",
-   "err": "官網 HTTP 429"
+   "since": "2026-12-21T15:23:28.074Z"
   },
   "ippodo-all": {
    "name": "一保堂 海外官網 全部抹茶",
    "url": "https://global.ippodo-tea.co.jp/collections/matcha",
-   "ok": false,
-   "at": 1798286113702,
+   "ok": true,
+   "at": 1798331536982,
    "anyIn": true,
    "variants": {
     "Sayaka-no-mukashi 100g Bag": {
@@ -292,14 +291,13 @@
      "price": "¥1,200"
     }
    },
-   "since": "2026-12-21T15:45:33.243Z",
-   "err": "官網 HTTP 429"
+   "since": "2026-12-21T15:45:33.243Z"
   },
   "igeta-all": {
    "name": "お茶の井ヶ田 玉露・抹茶",
    "url": "https://www.kikusuian.com/SHOP/59986/63014/list.html",
    "ok": false,
-   "at": 1798286123881,
+   "at": 1798331547031,
    "anyIn": true,
    "variants": {
     "玉露 祥瑞（100g）": {
@@ -390,7 +388,7 @@
    "name": "星野製茶園 抹茶",
    "url": "https://www.hoshitea.com/shop/item?category_id=40025",
    "ok": true,
-   "at": 1798286124429,
+   "at": 1798331547549,
    "anyIn": false,
    "variants": {
     "星野抹茶「宝授」20ｇ缶入": {
@@ -447,8 +445,8 @@
   "yugen-matcha": {
    "name": "YUGEN 抹茶 #0–#3",
    "url": "https://www.yugen-kyoto.com/collections/matcha",
-   "ok": false,
-   "at": 1798286124573,
+   "ok": true,
+   "at": 1798331547713,
    "anyIn": true,
    "variants": {
     "抹茶 #0｜YUGEN オリジナルブレンド": {
@@ -500,14 +498,13 @@
      "price": "¥9,167"
     }
    },
-   "since": "2026-12-21T16:09:44.030Z",
-   "err": "官網 HTTP 429"
+   "since": "2026-12-21T16:09:44.030Z"
   },
   "yamamasa-all": {
    "name": "山政小山園 抹茶",
    "url": "https://yamamasa-koyamaen.com/collections/matcha",
-   "ok": false,
-   "at": 1798286124792,
+   "ok": true,
+   "at": 1798331548012,
    "anyIn": true,
    "variants": {
     "【抹茶】小倉山（おぐらやま）": {
@@ -652,6 +649,16 @@
      "in": true,
      "price": "¥2,808"
     },
+    "【抹茶】星雲（せいうん）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "300g缶": false,
+      "100g袋": false
+     },
+     "in": true,
+     "price": "¥5,508"
+    },
     "【抹茶】スターターセット（小倉山30g缶）": {
      "sizes": {
       "①茶道": true,
@@ -663,16 +670,6 @@
      },
      "in": true,
      "price": "¥6,050"
-    },
-    "【抹茶】星雲（せいうん）": {
-     "sizes": {
-      "30g缶": true,
-      "150g缶": false,
-      "300g缶": false,
-      "100g袋": false
-     },
-     "in": true,
-     "price": "¥5,508"
     },
     "【食品用抹茶】加工用特Ｂ": {
      "sizes": {
@@ -693,15 +690,6 @@
      "in": true,
      "price": "¥8,208"
     },
-    "【江戸千家】深雪の白（みゆきのしろ）": {
-     "sizes": {
-      "30g缶": true,
-      "150g缶": false,
-      "100g袋": false
-     },
-     "in": true,
-     "price": "¥2,808"
-    },
     "【裏千家】神尾の白（かみおのしろ）": {
      "sizes": {
       "30g缶": true,
@@ -710,6 +698,15 @@
      },
      "in": true,
      "price": "¥3,348"
+    },
+    "【江戸千家】深雪の白（みゆきのしろ）": {
+     "sizes": {
+      "30g缶": true,
+      "150g缶": false,
+      "100g袋": false
+     },
+     "in": true,
+     "price": "¥2,808"
     },
     "【表千家】音羽の白（おとわのしろ）": {
      "sizes": {
@@ -889,8 +886,7 @@
      "price": "¥5,508"
     }
    },
-   "since": "2026-12-23T03:42:40.198Z",
-   "err": "官網 HTTP 429"
+   "since": "2026-12-23T03:42:40.198Z"
   }
  }
 }
