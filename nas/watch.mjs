@@ -1,7 +1,7 @@
 // 鈞鈞抹茶帳・上架通知＋運送追蹤（QNAP 版）
 // 在家裡的 NAS 上執行：定時讀一次丸久國際官網的「抹茶列表頁」，
 // 追蹤清單裡的茶從缺貨變有貨，就推播到手機。
-// 另外每小時查一次茶櫃裡「運送中」包裹的物流（DHL 官方 API、日本郵局 EMS、7-11 交貨便），有新進度就推播並寫到 track/status.json。
+// 另外每小時查一次茶櫃裡「運送中」包裹的物流（DHL 官方 API、日本郵局 EMS、7-11 交貨便、網家速配），有新進度就推播並寫到 track/status.json。
 // 設定與狀態都放在私人 repo（matcha-data）：watch/watch.json、watch/status.json、push/*.json
 import webpush from 'web-push';
 
@@ -203,6 +203,7 @@ function shipsFrom(items) {
     if ((m = b.match(/DHL[^0-9]{0,20}(\d{10})/))) { car = 'DHL'; no = m[1]; }
     else if ((m = b.match(/\b([A-Z]{2}\d{9}[A-Z]{2})\b/))) { car = 'EMS'; no = m[1]; }
     else if ((m = b.match(/(?:7-11|交貨便)[^A-Z]{0,30}\b([A-Z]\d{11})\b/))) { car = '7-11'; no = m[1]; }
+    else if ((m = b.match(/網家速配[^0-9]{0,10}(\d{10,14})/))) { car = '網家速配'; no = m[1]; }
     if (!no) continue;
     const k = car + ' ' + no; (G[k] = G[k] || { car, no, names: [] }).names.push(i.name);
   }
@@ -249,6 +250,25 @@ async function track711(no) {
   const last = events[events.length - 1];
   return { events, status: last.s, delivered: /已取件|取貨完成|取件完成|已完成取貨/.test(last.s), eta: eta ? '預計 ' + eta.slice(5) + ' 到店' + (due ? '・取貨截止 ' + due.slice(5) : '') : '', src: '7-11 交貨便' };
 }
+// 網家速配（PChome 宅配）：官方貨態頁網址帶單號就直接顯示結果（不需登入、沒有驗證碼）
+// 結果是 div 表格：每筆 <div class="list"> 裡兩個 <p class="td">＝運送狀態、資料登入時間
+async function trackGo(no) {
+  const r = await fetch(`https://www.gopchome.com.tw/delivery/historyList/${no}`, { headers: { 'User-Agent': UA, 'Accept-Language': 'zh-TW' } });
+  if (!r.ok) throw new Error('網家速配 HTTP ' + r.status);
+  const html = await r.text(), cell = c => ent(c.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const events = [];
+  for (const blk of html.split(/<div class="list/i).slice(1)) {
+    const td = [...blk.split(/<\/div>/i)[0].matchAll(/<p class="td">([\s\S]*?)<\/p>/gi)].map(x => cell(x[1]));
+    const s = td[0] || '', raw = td[1] || '';
+    if (!s || /查無此單/.test(s)) continue;
+    const m = raw.match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})\D+(\d{1,2}:\d{2})/);
+    events.push({ t: m ? `${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')} ${m[4].padStart(5, '0')}` : raw, s, loc: '' });
+  }
+  if (!events.length) throw new Error(/查無此單/.test(html) ? '網家速配目前查無此單（物流士還沒刷單號，稍後會再查）' : html.includes(no) ? '看不懂網家速配的頁面（可能改版）' : '網家速配查無資料');
+  events.sort((a, b) => a.t.localeCompare(b.t));
+  const last = events[events.length - 1];
+  return { events, status: last.s, delivered: /配達完成|已配達|已送達|送達完成|簽收|已投遞/.test(last.s), src: '網家速配' };
+}
 async function trackDHL(no) {
   if (!DHL_KEY) throw new Error('還沒設定 DHL_API_KEY');
   const r = await fetch(`https://api-eu.dhl.com/track/shipments?trackingNumber=${no}&service=express&language=zh`, { headers: { 'DHL-API-Key': DHL_KEY, Accept: 'application/json' } });
@@ -270,7 +290,7 @@ async function trackRound() {
     // 沒有 DHL 金鑰時不查 DHL：保留 Claude 用瀏覽器讀 MyDHL 寫進來的紀錄，不要蓋成錯誤
     if (g.car === 'DHL' && !DHL_KEY) { if (prev) ships[k] = { ...prev, names: g.names }; continue; }
     try {
-      const r = g.car === 'DHL' ? await trackDHL(g.no) : g.car === '7-11' ? await track711(g.no) : await trackEMS(g.no);
+      const r = g.car === 'DHL' ? await trackDHL(g.no) : g.car === '7-11' ? await track711(g.no) : g.car === '網家速配' ? await trackGo(g.no) : await trackEMS(g.no);
       // EMS：日本境內照日本郵便；到台灣後照中華郵政（Claude 依你貼的中華郵政頁面寫進 cp）。中華郵政還沒更新到的新進度，暫時沿用日本郵便
       if (g.car === 'EMS' && prev && prev.cp && (prev.cp.events || []).length) {
         const TW = e => /TAIWAN|台灣|臺灣/.test(e.loc || '');
