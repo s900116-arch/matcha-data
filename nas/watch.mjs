@@ -267,7 +267,7 @@ async function trackGo(no) {
   if (!events.length) throw new Error(/查無此單/.test(html) ? '網家速配目前查無此單（物流士還沒刷單號，稍後會再查）' : html.includes(no) ? '看不懂網家速配的頁面（可能改版）' : '網家速配查無資料');
   events.sort((a, b) => a.t.localeCompare(b.t));
   const last = events[events.length - 1];
-  return { events, status: last.s, delivered: /配達完成|已配達|已送達|送達完成|簽收|已投遞/.test(last.s), src: '網家速配' };
+  return { events, status: last.s, delivered: /配送完成|配達完成|已配達|已送達|送達完成|簽收|已投遞/.test(last.s), src: '網家速配' };
 }
 async function trackDHL(no) {
   if (!DHL_KEY) throw new Error('還沒設定 DHL_API_KEY');
